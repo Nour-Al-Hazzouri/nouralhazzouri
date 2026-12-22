@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "skills": {
+    "brain-bootstrap": {
+      "source": "mindmuxai/brain.md",
+      "sourceType": "github",
+      "skillPath": "skills/brain-bootstrap/SKILL.md",
+      "computedHash": "cfa418c5d8e70283a78d50f10d6cb61324eb2fb5e34ee2da360430d70dd85549"
+    },
+    "brain-ingest": {
+      "source": "mindmuxai/brain.md",
+      "sourceType": "github",
+      "skillPath": "skills/brain-ingest/SKILL.md",
+      "computedHash": "b811ffd3593e1bd2bcfd4edf9ea0dc7bbe1cf829f1c68a2917792652afcc2074"
+    },
+    "brain-page": {
+      "source": "mindmuxai/brain.md",
+      "sourceType": "github",
+      "skillPath": "skills/brain-page/SKILL.md",
+      "computedHash": "4dc2ae4e047e7fbb90c2b6446997c372960ba0415c472ce45963c2505c76dd3b"
+    },
+    "brain-setup": {
+      "source": "mindmuxai/brain.md",
+      "sourceType": "github",
+      "skillPath": "skills/brain-setup/SKILL.md",
+      "computedHash": "ffb248155f496bd6e9b04d5f349a1da95d18c08162b608b3405e40a98f80aa42"
+    },
+    "ponytail": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b"
+    }
+  }
+}
