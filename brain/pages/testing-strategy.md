@@ -1,0 +1,31 @@
+---
+id: testing-strategy
+title: "Testing stack: Jest and Playwright"
+category: decision
+status: active
+tags: [testing, jest, playwright, stack]
+created: "2026-12-22T13:23:55"
+updated: "2026-12-22T13:24:15"
+---
+
+<!-- compiled_truth -->
+# Testing stack: Jest and Playwright
+
+- **Unit testing:** Jest (Zod schemas, privacy gates, data selectors, helpers, component logic).
+- **End-to-end testing:** Playwright against static exported `./out` builds (routing, navigation, keyboard-only operation, 250 px viewport reflow, `prefers-reduced-motion`). Prefer Chromium only to limit DSL download size.
+- Run tests when requested by Nour or in dedicated test tasks (`docs/tasks/*/0*-tests.md`).
+
+
+## Timeline
+
+- time: 2026-12-22T13:23:55
+  kind: decision
+  summary: Decided Jest for unit tests and Playwright for end-to-end tests across the monorepo.
+  source: created via brain create-page
+  affects: [testing-strategy]
+
+- time: 2026-12-22T13:24:15
+  kind: decision
+  summary: Record Jest for unit testing and Playwright for end-to-end testing.
+  source: brain update-truth
+  affects: [testing-strategy]
