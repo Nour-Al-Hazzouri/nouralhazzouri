@@ -68,6 +68,12 @@ section[tabindex="-1"]:focus {
   padding-inline: 1.5rem;
 }
 
+@media (max-width: 399px) {
+  .page-column {
+    padding-inline: 1rem;
+  }
+}
+
 @media (max-width: 999px) {
   .page-column {
     padding-bottom: 5rem;
