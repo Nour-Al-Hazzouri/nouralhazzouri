@@ -3,7 +3,7 @@
   "compatibility_date": "2026-12-22",
   "assets": {
     "directory": "./out",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
   },
-  "previews": {}
+  "previews": {},
 }
