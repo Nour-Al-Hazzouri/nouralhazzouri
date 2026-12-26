@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [testing, jest, playwright, stack]
 created: "2026-12-22T13:23:55"
-updated: "2026-12-26T16:03:19"
+updated: "2026-12-26T20:45:37"
 ---
 
 <!-- compiled_truth -->
@@ -34,4 +34,10 @@ updated: "2026-12-26T16:03:19"
   kind: note
   summary: "Added baseline Jest unit/SSR tests in tests/unit/ using react-dom/server without jsdom or @testing-library/react; interactive and Playwright checks remain deferred until apps/web renders @nour/ui components."
   source: "feat/shared-ui (abf0646)"
+  affects: [testing-strategy]
+
+- time: 2026-12-26T20:45:37
+  kind: decision
+  summary: "Override lane-development no-self-testing rule in AGENTS.md: run all relevant checks and tests on every code addition or modification, report findings, and fix/report any errors."
+  source: AGENTS.md
   affects: [testing-strategy]
