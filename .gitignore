@@ -23,6 +23,9 @@ build/
 npm-debug.log*
 pnpm-debug.log*
 coverage/
+playwright-report/
+test-results/
+blob-report/
 
 # OS & editor
 .DS_Store
