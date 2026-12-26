@@ -1,5 +1,12 @@
 import React from "react";
-import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import {
+  Document,
+  Page,
+  StyleSheet,
+  Text,
+  View,
+  renderToBuffer,
+} from "@react-pdf/renderer";
 
 export const dynamic = "force-static";
 
@@ -32,8 +39,16 @@ function ResumeSpikePdf() {
       React.createElement(
         View,
         null,
-        React.createElement(Text, { style: styles.heading }, "Nour Al Hazzouri"),
-        React.createElement(Text, null, "Software Developer - Tripoli, North Lebanon")
+        React.createElement(
+          Text,
+          { style: styles.heading },
+          "Nour Al Hazzouri",
+        ),
+        React.createElement(
+          Text,
+          null,
+          "Software Developer - Tripoli, North Lebanon",
+        ),
       ),
       React.createElement(
         View,
@@ -42,24 +57,36 @@ function ResumeSpikePdf() {
         React.createElement(
           Text,
           null,
-          "Minimal single-column PDF spike to verify static build output and text extraction order."
-        )
+          "Minimal single-column PDF spike to verify static build output and text extraction order.",
+        ),
       ),
       React.createElement(
         View,
         { style: styles.section },
         React.createElement(Text, { style: styles.sectionTitle }, "Experience"),
-        React.createElement(Text, null, "Example Role - Example Organization (2025 - Present)"),
-        React.createElement(Text, null, "- First bullet point in reading order."),
-        React.createElement(Text, null, "- Second bullet point in reading order.")
+        React.createElement(
+          Text,
+          null,
+          "Example Role - Example Organization (2025 - Present)",
+        ),
+        React.createElement(
+          Text,
+          null,
+          "- First bullet point in reading order.",
+        ),
+        React.createElement(
+          Text,
+          null,
+          "- Second bullet point in reading order.",
+        ),
       ),
       React.createElement(
         View,
         { style: styles.section },
         React.createElement(Text, { style: styles.sectionTitle }, "Skills"),
-        React.createElement(Text, null, "TypeScript, Next.js, React, Node.js")
-      )
-    )
+        React.createElement(Text, null, "TypeScript, Next.js, React, Node.js"),
+      ),
+    ),
   );
 }
 
