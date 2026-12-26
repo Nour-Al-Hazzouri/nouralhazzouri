@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible } from "next/font/google";
 import localFont from "next/font/local";
+import { SkipLink } from "@nour/ui";
 import "./globals.css";
 
 const atkinson = Atkinson_Hyperlegible({
@@ -29,7 +30,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${atkinson.variable} ${handwriting.variable}`}>
-      <body>{children}</body>
+      <body>
+        <SkipLink />
+        {children}
+      </body>
     </html>
   );
 }

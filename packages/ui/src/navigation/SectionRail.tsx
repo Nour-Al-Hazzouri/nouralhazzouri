@@ -41,10 +41,10 @@ export function SectionRail({
                 <span
                   aria-hidden="true"
                   className={[
-                    "h-[2px] w-[14px] shrink-0 origin-left transition-transform duration-[200ms]",
+                    "h-[2px] w-[30px] shrink-0 origin-left transition-transform duration-[200ms]",
                     isCurrent
-                      ? "scale-x-[2.14] bg-[var(--accent)]"
-                      : "scale-x-100 bg-[var(--line)]",
+                      ? "scale-x-100 bg-[var(--accent)]"
+                      : "scale-x-[0.47] bg-[var(--line)]",
                   ].join(" ")}
                 />
                 <span>{section.label}</span>
