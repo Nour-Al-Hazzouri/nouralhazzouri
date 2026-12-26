@@ -3,6 +3,10 @@
   "private": true,
   "packageManager": "pnpm@12.21.0",
   "scripts": {
+    "dev:web": "pnpm --filter @nour/web dev",
+    "dev:resume": "pnpm --filter @nour/resume dev",
+    "build:web": "pnpm --filter @nour/web build",
+    "build:resume": "pnpm --filter @nour/resume build",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
