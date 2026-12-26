@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [testing, jest, playwright, stack]
 created: "2026-12-22T13:23:55"
-updated: "2026-12-26T20:45:37"
+updated: "2026-12-26T20:57:33"
 ---
 
 <!-- compiled_truth -->
@@ -40,4 +40,10 @@ updated: "2026-12-26T20:45:37"
   kind: decision
   summary: "Override lane-development no-self-testing rule in AGENTS.md: run all relevant checks and tests on every code addition or modification, report findings, and fix/report any errors."
   source: AGENTS.md
+  affects: [testing-strategy]
+
+- time: 2026-12-26T20:57:33
+  kind: note
+  summary: "Added Jest schema/selector tests (tests/unit/projects.test.ts) and Playwright E2E suite (tests/e2e/web.spec.ts); all 17 Jest unit tests and 10 Playwright web E2E tests pass."
+  source: "feat/web-landing (web/06-web-tests)"
   affects: [testing-strategy]

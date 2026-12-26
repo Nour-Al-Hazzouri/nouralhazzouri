@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [web, routing, static-export, projects]
 created: "2026-12-26T20:31:23"
-updated: "2026-12-26T20:31:31"
+updated: "2026-12-26T20:57:33"
 ---
 
 <!-- compiled_truth -->
@@ -28,4 +28,10 @@ updated: "2026-12-26T20:31:31"
   kind: decision
   summary: "Document pushState + popstate routing for /projects and shared AI_LEVEL_LABELS mapping."
   source: brain update-truth
+  affects: [projects-browser-routing]
+
+- time: 2026-12-26T20:57:33
+  kind: decision
+  summary: "Enabled trailingSlash: true in apps/web/next.config.ts so Next.js static export emits index.html per route directory (fixes static servers serving directory listings for /projects/*)."
+  source: "feat/web-landing (web/06-web-tests)"
   affects: [projects-browser-routing]
