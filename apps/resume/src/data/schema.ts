@@ -158,7 +158,7 @@ export const resumeSchema = z.object({
   skills: z.array(skillSchema),
   certificates: z.array(certificateSchema),
   languages: z.array(languageSchema),
-  projects: z.array(projectSchema),
+  projects: z.array(projectSchema).optional(),
   meta: metaSchema,
 });
 

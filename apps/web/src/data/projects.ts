@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FEATURED_PROJECTS } from "@nour/ui";
 import {
   REPO_URL_BASE,
   categorySchema,
@@ -132,14 +133,15 @@ const rawCategories: Category[] = [
   },
 ];
 
+const [nourFeature, majorlyFeature, pharmyFeature] = FEATURED_PROJECTS;
+
 const rawProjects: ProjectEntry[] = [
   {
-    slug: "nouralhazzouri",
-    name: "nouralhazzouri",
+    slug: nourFeature.slug,
+    name: nourFeature.name,
     outcome: "feature",
-    category: "personal",
-    summary:
-      "My personal web ecosystem—split into focused sites sharing the same design system, handwriting accents, and accessible navigation.",
+    category: nourFeature.category,
+    summary: nourFeature.description,
     featuredReason:
       "I wanted a place of my own that reflects who I am and my personal touches. Everything was planned from scratch, discussed with AI, and implemented as an agentic engineer under my supervision.",
     highlights: [
@@ -149,7 +151,7 @@ const rawProjects: ProjectEntry[] = [
       "Validated project and resume schemas with Zod, unit tests with Jest, and end-to-end checks with Playwright.",
     ],
     role: "Product direction, architecture planning, specification, review, and agentic engineering supervision.",
-    aiLevel: "full",
+    aiLevel: nourFeature.aiLevel,
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Zod", "Jest", "Playwright"],
     skills: [
       "System planning",
@@ -159,16 +161,15 @@ const rawProjects: ProjectEntry[] = [
       "Agentic supervision",
       "Quality review",
     ],
-    repoUrl: `${REPO_URL_BASE}nouralhazzouri`,
+    repoUrl: nourFeature.repoUrl,
     notes: "You are currently viewing this ecosystem, so no separate live link is listed here.",
   },
   {
-    slug: "majorly",
-    name: "Majorly",
+    slug: majorlyFeature.slug,
+    name: majorlyFeature.name,
     outcome: "feature",
-    category: "personal",
-    summary:
-      "An academic concierge that matches a student's skills and interests with data-backed college majors and career paths.",
+    category: majorlyFeature.category,
+    summary: majorlyFeature.description,
     featuredReason:
       "Built solo from my own idea to solve a problem I experienced firsthand—helping unsure students navigate choosing a major with a working full-stack platform.",
     highlights: [
@@ -178,7 +179,7 @@ const rawProjects: ProjectEntry[] = [
       "Automated import commands processing tens of thousands of open-data records and skill relevance weights.",
     ],
     role: "Solo",
-    aiLevel: "full",
+    aiLevel: majorlyFeature.aiLevel,
     stack: [
       "Next.js",
       "Laravel",
@@ -197,19 +198,18 @@ const rawProjects: ProjectEntry[] = [
       "Data sourcing",
       "End-to-end testing",
     ],
-    repoUrl: `${REPO_URL_BASE}majorly`,
+    repoUrl: majorlyFeature.repoUrl,
     status: "Both Netlify and Supabase deployed, but paused due to inactivity.",
     notes:
       "Recommendations are grounded in four public datasets: O*NET 29.1 (career paths, salary data, and job outlooks), CIP 2020 – SOC 2018 Crosswalk (mapping majors to occupations), ESCO v1.2.1 (technical and professional skills), and the Lightcast Open Skills API (skills taxonomy). Full setup and import details live in the repository.",
   },
   {
-    slug: "pharmy",
-    name: "Pharmy",
+    slug: pharmyFeature.slug,
+    name: pharmyFeature.name,
     outcome: "feature",
-    category: "internship",
+    category: pharmyFeature.category,
     sourceLabel: "TechTalks",
-    summary:
-      "Map-based medicine availability platform helping patients find nearby pharmacies that stock a specific medicine.",
+    summary: pharmyFeature.description,
     featuredReason:
       "I led a team through sprints to ship a deployed full-stack platform, balancing team coordination with hands-on AI-assisted implementation.",
     highlights: [
@@ -218,7 +218,7 @@ const rawProjects: ProjectEntry[] = [
       "Laravel REST API (/api/v1) with JWT authentication and PostgreSQL database.",
     ],
     role: "Led a team of five, planned sprints, directed AI-assisted development and integration.",
-    aiLevel: "full",
+    aiLevel: pharmyFeature.aiLevel,
     stack: [
       "Next.js",
       "TypeScript",
@@ -236,7 +236,7 @@ const rawProjects: ProjectEntry[] = [
       "Prompt engineering",
       "Integration oversight",
     ],
-    repoUrl: `${REPO_URL_BASE}techtalks-pharmy-nextjs-g`,
+    repoUrl: pharmyFeature.repoUrl,
     status:
       "Front end deployed; Render backend deployed, but database deleted due to free trial.",
     notes:

@@ -277,36 +277,6 @@
       "inPdf": false
     }
   ],
-  "projects": [
-    {
-      "name": "Odin Battleship",
-      "description": "Battleship game with a computer opponent; final project of The Odin Project's JavaScript course.",
-      "startDate": "2026-09",
-      "endDate": "2026-11",
-      "url": "https://nour-al-hazzouri.github.io/odin_battleship/",
-      "repoUrl": "https://github.com/Nour-Al-Hazzouri/odin_battleship",
-      "aiLevel": "partial",
-      "inPdf": true
-    },
-    {
-      "name": "Pharmy",
-      "description": "Map-based platform for finding nearby pharmacies that stock a medicine (third internship).",
-      "startDate": "2025-11",
-      "endDate": "2026-01",
-      "repoUrl": "https://github.com/Nour-Al-Hazzouri/techtalks-pharmy-nextjs-g",
-      "aiLevel": "full",
-      "inPdf": true
-    },
-    {
-      "name": "Majorly",
-      "description": "Academic concierge matching skills and interests with majors and careers; deployed on Netlify (frontend) and Render (backend), database on Supabase.",
-      "startDate": "2026-01",
-      "endDate": "2026-01",
-      "repoUrl": "https://github.com/Nour-Al-Hazzouri/majorly",
-      "aiLevel": "full",
-      "inPdf": true
-    }
-  ],
   "meta": {
     "version": "v1.0.0",
     "lastModified": "2026-12-27"

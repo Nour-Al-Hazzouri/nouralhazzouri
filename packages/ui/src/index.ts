@@ -40,6 +40,12 @@ export type { SectionRailProps } from "./navigation/SectionRail";
 export { SiteNavigation } from "./navigation/SiteNavigation";
 export type { SiteNavigationProps } from "./navigation/SiteNavigation";
 
+export { FEATURED_PROJECTS } from "./lib/featured-projects";
+export type {
+  FeaturedAiLevel,
+  FeaturedProject,
+} from "./lib/featured-projects";
+
 export { getSitesForApp, SITES } from "./lib/sites";
 export type { SectionItem, SiteId, SiteLink, SiteLinkItem } from "./lib/sites";
 

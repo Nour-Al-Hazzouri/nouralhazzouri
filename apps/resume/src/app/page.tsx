@@ -1,5 +1,6 @@
 import {
   Card,
+  FEATURED_PROJECTS,
   Section,
   SiteFooter,
   SiteNavigation,
@@ -14,12 +15,6 @@ import type { AiLevel } from "../data/schema";
 const AI_LEVEL_LABELS: Record<Exclude<AiLevel, "none">, string> = {
   partial: "Hand-built with AI help",
   full: "AI-built from my specification",
-};
-
-const PORTFOLIO_PROJECT_LINKS: Record<string, string> = {
-  "Odin Battleship": "https://nouralhazzouri.com/projects/the-odin-project/#battleship",
-  Pharmy: "https://nouralhazzouri.com/projects/internship/#pharmy",
-  Majorly: "https://nouralhazzouri.com/projects/personal/#majorly",
 };
 
 function formatDateRange(startDate?: string, endDate?: string): string {
@@ -39,7 +34,6 @@ export default function ResumePage() {
     certificates,
     languages,
     volunteer,
-    projects,
     meta,
   } = resume;
 
@@ -59,7 +53,7 @@ export default function ResumePage() {
     sections.push({ id: "languages", label: "Languages" });
   if (volunteer.length > 0)
     sections.push({ id: "volunteering", label: "Volunteering" });
-  if (projects.length > 0)
+  if (FEATURED_PROJECTS.length > 0)
     sections.push({ id: "projects", label: "Featured projects" });
 
   return (
@@ -317,39 +311,34 @@ export default function ResumePage() {
           </Section>
         ) : null}
 
-        {projects.length > 0 ? (
+        {FEATURED_PROJECTS.length > 0 ? (
           <Section id="projects" title="Featured projects" note="selected work">
             <ul className="m-0 grid list-none gap-4 p-0">
-              {projects.map((project) => {
-                const portfolioUrl =
-                  PORTFOLIO_PROJECT_LINKS[project.name] ??
-                  "https://nouralhazzouri.com/projects/";
-                return (
-                  <li key={project.name}>
-                    <Card>
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <h3 className="m-0 text-[1.1rem] font-bold [overflow-wrap:anywhere]">
-                          {project.name}
-                        </h3>
-                        {project.aiLevel !== "none" ? (
-                          <Tag>{AI_LEVEL_LABELS[project.aiLevel]}</Tag>
-                        ) : null}
-                      </div>
-                      <p className="mt-2 mb-0 text-[var(--muted)] [overflow-wrap:anywhere]">
-                        {project.description}
-                      </p>
-                      <p className="mt-2 mb-0 text-[0.95rem]">
-                        <a
-                          href={portfolioUrl}
-                          className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
-                        >
-                          View on portfolio
-                        </a>
-                      </p>
-                    </Card>
-                  </li>
-                );
-              })}
+              {FEATURED_PROJECTS.map((project) => (
+                <li key={project.slug}>
+                  <Card>
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <h3 className="m-0 text-[1.1rem] font-bold [overflow-wrap:anywhere]">
+                        {project.name}
+                      </h3>
+                      {project.aiLevel !== "none" ? (
+                        <Tag>{AI_LEVEL_LABELS[project.aiLevel]}</Tag>
+                      ) : null}
+                    </div>
+                    <p className="mt-2 mb-0 text-[var(--muted)] [overflow-wrap:anywhere]">
+                      {project.description}
+                    </p>
+                    <p className="mt-2 mb-0 text-[0.95rem]">
+                      <a
+                        href={project.portfolioUrl}
+                        className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
+                      >
+                        View on portfolio
+                      </a>
+                    </p>
+                  </Card>
+                </li>
+              ))}
             </ul>
           </Section>
         ) : null}
