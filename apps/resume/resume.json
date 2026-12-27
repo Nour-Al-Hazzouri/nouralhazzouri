@@ -1,0 +1,284 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Nour Al Hazzouri",
+    "label": "Web Developer",
+    "email": "nour.alhazzouri@tripoli.dev",
+    "summary": "Lebanese IT student and web developer based in Tripoli with hands-on experience leading teams of five across two TechTalks internships, shipping full-stack web apps with AI-assisted workflows, and building strong foundations in computer science and modern JavaScript.",
+    "location": {
+      "city": "Tripoli",
+      "region": "North Governorate",
+      "countryCode": "LB"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "nour-al-hazzouri",
+        "url": "https://www.linkedin.com/in/nour-al-hazzouri"
+      },
+      {
+        "network": "GitHub",
+        "username": "Nour-Al-Hazzouri",
+        "url": "https://github.com/Nour-Al-Hazzouri"
+      },
+      {
+        "network": "WhatsApp",
+        "username": "nour_al_hazzouri",
+        "url": "https://wa.me/nour_al_hazzouri"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "TechTalks",
+      "position": "Full Stack Web Developer",
+      "location": "Remote, Lebanon",
+      "startDate": "2025-11",
+      "endDate": "2026-01",
+      "summary": "Third internship program — Project: Pharmy.",
+      "highlights": [
+        "Led a team of five; planned sprints and tracked tasks in Jira.",
+        "Directed AI-assisted development of a full-stack application (Next.js frontend, Laravel backend with PostgreSQL) and its frontend-backend integration.",
+        "Designed the interface in Figma and created the logo, both generated with AI tools.",
+        "Deployed the application with AI assistance: Netlify (frontend), Render (backend and database)."
+      ],
+      "aiLevel": "full",
+      "inPdf": true
+    },
+    {
+      "name": "TechTalks",
+      "position": "Frontend Web Developer",
+      "location": "Remote, Lebanon",
+      "startDate": "2025-07",
+      "endDate": "2025-08",
+      "summary": "First internship program — Project: GiveLeb.",
+      "highlights": [
+        "Led a team of five and the frontend work, agreeing with the backend developers how the frontend would be built.",
+        "Delivered the frontend of a Next.js application (components, routing, API integration) with AI-assisted development.",
+        "Worked with Git and structured workflows to meet deadlines; managed sprints in Jira."
+      ],
+      "aiLevel": "full",
+      "inPdf": true
+    },
+    {
+      "name": "Freelance",
+      "position": "PC Technician",
+      "startDate": "2022-10",
+      "endDate": "2026-10",
+      "highlights": [
+        "Software: OS installation and configuration, optimization, virus removal, and diagnostics.",
+        "Hardware: teardown, diagnostics, cleaning, thermal paste replacement, and component replacement."
+      ],
+      "aiLevel": "none",
+      "inPdf": false
+    }
+  ],
+  "volunteer": [
+    {
+      "organization": "TechTalks",
+      "position": "Ambassador",
+      "startDate": "2025-09",
+      "endDate": "2026-02",
+      "summary": "Awarded the honorary Champion title after completing the first internship program, then selected as an Ambassador to expand TechTalks' community reach through local networking and social media.",
+      "inPdf": true
+    }
+  ],
+  "education": [
+    {
+      "institution": "IPNET Tripoli",
+      "area": "Software Development",
+      "studyType": "Technical Licence (LT)",
+      "startDate": "2026-09",
+      "endDate": "2027-07",
+      "inPdf": true
+    },
+    {
+      "institution": "IPNET Tripoli",
+      "area": "Management Information Systems",
+      "studyType": "Technician Superior (TS2)",
+      "startDate": "2024-10",
+      "endDate": "2026-07",
+      "inPdf": true
+    },
+    {
+      "institution": "Institut Technique Officiel de Saade",
+      "area": "Information Technology",
+      "studyType": "Technical Baccalaureate",
+      "startDate": "2021-10",
+      "endDate": "2024-07",
+      "score": "15.35/20 — Ranked 52nd in Lebanon",
+      "inPdf": true
+    }
+  ],
+  "skills": [
+    {
+      "name": "Web development",
+      "keywords": [
+        "HTML5",
+        "CSS3",
+        "JavaScript (ES6+)",
+        "Next.js",
+        "Flask"
+      ],
+      "inPdf": true
+    },
+    {
+      "name": "Tooling and testing",
+      "keywords": [
+        "Git",
+        "GitHub",
+        "npm",
+        "Webpack",
+        "Babel",
+        "ESLint",
+        "Prettier",
+        "Jest",
+        "Test-Driven Development"
+      ],
+      "inPdf": true
+    },
+    {
+      "name": "Programming",
+      "keywords": [
+        "JavaScript",
+        "Java",
+        "C",
+        "Python",
+        "Object-Oriented Programming",
+        "Data Structures",
+        "Algorithms"
+      ],
+      "inPdf": true
+    },
+    {
+      "name": "Databases",
+      "keywords": ["SQL", "MySQL"],
+      "inPdf": true
+    },
+    {
+      "name": "IT support",
+      "keywords": [
+        "Hardware troubleshooting",
+        "OS installation (Windows, Linux)",
+        "command line",
+        "networking basics"
+      ],
+      "inPdf": false
+    },
+    {
+      "name": "Project work",
+      "keywords": [
+        "Jira",
+        "Team Leadership",
+        "Teamwork",
+        "Communication",
+        "Problem Solving"
+      ],
+      "inPdf": true
+    },
+    {
+      "name": "Used with AI assistance",
+      "keywords": [
+        "TypeScript",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Figma (AI-generated designs)",
+        "deployment (Vercel, Netlify, Render)"
+      ],
+      "inPdf": true
+    },
+    {
+      "name": "AI tools",
+      "keywords": [
+        "Claude",
+        "Claude Code",
+        "Gemini",
+        "Antigravity IDE",
+        "MCP",
+        "subagents",
+        "hooks and agent permissions",
+        "prompt engineering"
+      ],
+      "inPdf": true
+    }
+  ],
+  "certificates": [
+    {
+      "name": "CS50x (Introduction to Computer Science)",
+      "issuer": "Harvard",
+      "date": "2025-10",
+      "url": "https://certificates.cs50.io/234a73d8-3fe0-4494-b2d7-a627578c2806",
+      "inPdf": true
+    },
+    {
+      "name": "Programming with JavaScript",
+      "issuer": "Coursera (Meta)",
+      "date": "2024-10",
+      "url": "https://coursera.org/account/accomplishments/verify/E4O4NISHUBVB",
+      "inPdf": true
+    },
+    {
+      "name": "Web Design for Everybody: Capstone",
+      "issuer": "Coursera (University of Michigan)",
+      "date": "2024-10",
+      "url": "https://coursera.org/account/accomplishments/verify/U01KHS2Q6PHA",
+      "inPdf": false
+    },
+    {
+      "name": "Google IT Support Professional Certificate",
+      "issuer": "Coursera (Google)",
+      "date": "2023-02",
+      "url": "https://coursera.org/account/accomplishments/specialization/JNWRSWX5GD55",
+      "inPdf": true
+    },
+    {
+      "name": "TechTalks Third Internship Program",
+      "issuer": "TechTalks",
+      "date": "2026-01",
+      "credentialId": "TT-INT-2025-053",
+      "inPdf": true
+    },
+    {
+      "name": "Claude Code Crash Course",
+      "issuer": "TechTalks",
+      "date": "2026-11",
+      "credentialId": "TT-CC-2026-005",
+      "inPdf": true
+    },
+    {
+      "name": "AI Foundations: How Artificial Intelligence Works",
+      "issuer": "Coursera (IBM)",
+      "date": "2024-04",
+      "url": "https://coursera.org/account/accomplishments/verify/JKC64ARP63JL",
+      "inPdf": false
+    },
+    {
+      "name": "Ambassador Program Completion",
+      "issuer": "TechTalks",
+      "date": "2026-02",
+      "url": "https://lnkd.in/p/dxM-YzJ9",
+      "inPdf": false
+    }
+  ],
+  "languages": [
+    {
+      "language": "Arabic",
+      "fluency": "Native",
+      "inPdf": false
+    },
+    {
+      "language": "English",
+      "fluency": "Professional working proficiency (EF SET 70/100)",
+      "inPdf": false
+    },
+    {
+      "language": "French",
+      "fluency": "Elementary",
+      "inPdf": false
+    }
+  ],
+  "meta": {
+    "version": "v1.0.0",
+    "lastModified": "2026-12-27"
+  }
+}

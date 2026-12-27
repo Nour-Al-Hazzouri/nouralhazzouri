@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720" fill="none">
+  <defs>
+    <clipPath id="lebanon-outline">
+      <path d="M142 32 C149 30 158 34 166 36 C173 32 183 31 190 38 C196 44 198 54 202 62 C209 70 214 82 212 94 C210 105 201 114 192 121 C185 127 177 131 171 139 C174 146 172 155 164 160 C158 164 150 165 144 170 C140 176 138 183 132 187 C127 190 120 193 115 200 C110 207 104 214 96 220 C88 225 80 230 76 239 C72 246 66 250 58 249 C51 248 45 241 38 240 C31 240 24 236 27 229 C30 223 39 220 45 215 C51 209 53 200 58 193 C63 186 67 178 70 169 C73 160 77 151 80 142 C82 135 84 128 84 121 C79 116 78 108 83 103 C88 99 95 96 98 89 C101 81 104 72 108 64 C112 56 116 49 121 43 C126 37 134 34 142 32 Z"/>
+    </clipPath>
+
+    <g id="lebanon-pin">
+      <g clip-path="url(#lebanon-outline)" opacity="0.11">
+        <rect x="0" y="0" width="240" height="96" fill="#d94f4f"/>
+        <rect x="0" y="96" width="240" height="82" fill="#ece9e2"/>
+        <rect x="0" y="178" width="240" height="102" fill="#d94f4f"/>
+        <path
+          d="M122 109 L115 119 L119 119 L111 128 L116 128 L107 139 L114 139 L105 149 L115 149 L113 156 L119 156 L122 152 L125 156 L131 156 L129 149 L139 149 L130 139 L137 139 L128 128 L133 128 L125 119 L129 119 Z"
+          fill="#3ea84d"
+        />
+      </g>
+      <path
+        d="M142 32 C149 30 158 34 166 36 C173 32 183 31 190 38 C196 44 198 54 202 62 C209 70 214 82 212 94 C210 105 201 114 192 121 C185 127 177 131 171 139 C174 146 172 155 164 160 C158 164 150 165 144 170 C140 176 138 183 132 187 C127 190 120 193 115 200 C110 207 104 214 96 220 C88 225 80 230 76 239 C72 246 66 250 58 249 C51 248 45 241 38 240 C31 240 24 236 27 229 C30 223 39 220 45 215 C51 209 53 200 58 193 C63 186 67 178 70 169 C73 160 77 151 80 142 C82 135 84 128 84 121 C79 116 78 108 83 103 C88 99 95 96 98 89 C101 81 104 72 108 64 C112 56 116 49 121 43 C126 37 134 34 142 32 Z"
+        stroke="#f0c05a"
+        stroke-opacity="0.09"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+    </g>
+  </defs>
+
+  <!-- Scattered placement with varied scale and subtle rotation -->
+  <use href="#lebanon-pin" transform="translate(30 40) rotate(-6 120 140) scale(0.72)"/>
+  <use href="#lebanon-pin" transform="translate(420 110) rotate(8 120 140) scale(0.62)"/>
+  <use href="#lebanon-pin" transform="translate(180 390) rotate(5 120 140) scale(0.68)"/>
+  <use href="#lebanon-pin" transform="translate(500 470) rotate(-9 120 140) scale(0.56)"/>
+</svg>
