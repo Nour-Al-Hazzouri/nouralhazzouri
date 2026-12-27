@@ -54,6 +54,7 @@ describe("pre-V1 UI additions", () => {
         includeNotes: false,
       }),
     );
+    expect(webHtml).toContain("mt-auto");
     expect(webHtml).toContain("You&#x27;re currently here");
     expect(webHtml).toMatch(/aria-current="page"[^>]*underline[^>]*>Home<\/span>/);
 

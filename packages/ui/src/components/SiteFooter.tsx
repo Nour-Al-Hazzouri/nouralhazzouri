@@ -15,7 +15,8 @@ export function SiteFooter({
   const sites = getSitesForApp(currentSite, { includeNotes });
 
   return (
-    <footer className="mt-14 border-t border-[var(--line)] pt-8 pb-10">
+    <footer className="mt-auto pt-10 pb-6">
+      <div className="border-t border-[var(--line)] pt-6">
       <nav aria-label="My sites">
         <ul className="m-0 flex list-none flex-wrap items-end gap-x-8 gap-y-4 p-0">
           {sites.map((site) => (
@@ -72,6 +73,7 @@ export function SiteFooter({
       {children ? (
         <div className="mt-6 text-[0.9rem] text-[var(--muted)]">{children}</div>
       ) : null}
+      </div>
     </footer>
   );
 }

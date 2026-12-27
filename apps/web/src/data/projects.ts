@@ -78,12 +78,6 @@ const foundationsRepos: readonly GroupedRepo[] = [
     liveUrl: "https://nour-al-hazzouri.github.io/odin_form-validation/",
   },
   {
-    name: "odin_todo-list",
-    summary: "To-do list project using Webpack, OOP, and SOLID principles.",
-    repoUrl: `${REPO_URL_BASE}odin_todo-list`,
-    liveUrl: "https://nour-al-hazzouri.github.io/odin_todo-list/",
-  },
-  {
     name: "odin_weather",
     summary: "Get weather updates for a searched city using an API.",
     repoUrl: `${REPO_URL_BASE}odin_weather`,
@@ -320,6 +314,29 @@ const rawProjects: ProjectEntry[] = [
     liveUrl: "https://nour-al-hazzouri.github.io/odin_battleship/",
   },
   {
+    slug: "todo-list",
+    name: "Todo List",
+    outcome: "list",
+    category: "the-odin-project",
+    summary:
+      "To-do list project built to practice Webpack, OOP, and SOLID principles.",
+    highlights: [
+      "Project and task organization using object-oriented design and SOLID principles.",
+      "Bundled with Webpack for modular JavaScript development.",
+    ],
+    role: "Written by hand.",
+    aiLevel: "none",
+    stack: ["HTML", "CSS", "JavaScript", "Webpack"],
+    skills: [
+      "Object-Oriented Programming",
+      "SOLID principles",
+      "Module bundling",
+      "DOM manipulation",
+    ],
+    repoUrl: `${REPO_URL_BASE}odin_todo-list`,
+    liveUrl: "https://nour-al-hazzouri.github.io/odin_todo-list/",
+  },
+  {
     slug: "jezdan",
     name: "Jezdan",
     outcome: "list",
@@ -353,7 +370,7 @@ const rawProjects: ProjectEntry[] = [
     outcome: "group",
     category: "the-odin-project",
     summary:
-      "19 course exercises from The Odin Project spanning HTML/CSS layouts, DOM apps, testing, recursion, and data structures.",
+      "18 course exercises from The Odin Project spanning HTML/CSS layouts, DOM apps, testing, recursion, and data structures.",
     role: "Written by hand with minimal AI help at most. Foundations learned the traditional way.",
     stack: ["HTML", "CSS", "JavaScript", "Webpack", "Jest"],
     skills: [

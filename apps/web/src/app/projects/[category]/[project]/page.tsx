@@ -39,7 +39,7 @@ export default async function ProjectDetailPage({
       {/* Open item: hiding SectionRail/IndexPill on detail pages via sections={[]} */}
       <SiteNavigation currentSite="web" sections={[]} includeNotes={false} />
 
-      <main id="main-content" className="page-column pt-[5.5rem] pb-[3rem]">
+      <main id="main-content" className="page-column pt-[5.5rem]">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

@@ -28,7 +28,7 @@ export default function HomePage() {
           id="home"
           aria-labelledby="home-heading"
           tabIndex={-1}
-          className="flex min-h-[82vh] scroll-mt-[1rem] flex-col items-center justify-center py-[4rem] text-center"
+          className="flex min-h-[72vh] scroll-mt-[1rem] flex-col items-center justify-center py-[3rem] text-center"
         >
           <div className="mb-8 flex max-w-full flex-col-reverse items-center justify-center gap-3 min-[700px]:flex-row min-[700px]:gap-5">
             <Image

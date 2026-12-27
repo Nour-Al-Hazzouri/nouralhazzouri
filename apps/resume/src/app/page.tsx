@@ -70,7 +70,7 @@ export default function ResumePage() {
         includeNotes={false}
       />
 
-      <main id="main-content" className="page-column pb-16">
+      <main id="main-content" className="page-column">
         <section
           id="top"
           aria-labelledby="top-heading"
@@ -136,14 +136,6 @@ export default function ResumePage() {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href="https://nouralhazzouri.com"
-                className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
-              >
-                Portfolio
-              </a>
-            </li>
           </ul>
         </section>
 

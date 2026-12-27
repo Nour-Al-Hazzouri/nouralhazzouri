@@ -108,7 +108,7 @@ describe("portfolio data selectors", () => {
     ]);
     expect(
       getProjectsByCategory("the-odin-project").map((p) => p.slug),
-    ).toEqual(["battleship", "foundations"]);
+    ).toEqual(["battleship", "todo-list", "foundations"]);
     expect(getProjectsByCategory("personal").map((p) => p.slug)).toEqual([
       "nouralhazzouri",
       "majorly",
@@ -133,14 +133,17 @@ describe("portfolio data selectors", () => {
     );
 
     const foundations = getProjectBySlug("foundations");
-    expect(foundations?.groupedRepos).toHaveLength(19);
+    expect(foundations?.groupedRepos).toHaveLength(18);
     expect(
       foundations?.groupedRepos?.some((r) =>
         r.name.includes("techtalks"),
       ),
     ).toBe(false);
     expect(
+      foundations?.groupedRepos?.some((r) => r.name === "odin_todo-list"),
+    ).toBe(false);
+    expect(
       foundations?.groupedRepos?.filter((r) => Boolean(r.liveUrl)).length,
-    ).toBe(12);
+    ).toBe(11);
   });
 });
