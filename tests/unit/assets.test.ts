@@ -34,8 +34,9 @@ describe("pre-V1 UI additions", () => {
   it("Tag renders default cursor and comfortable mobile padding", () => {
     const html = renderToStaticMarkup(React.createElement(Tag, null, "React"));
     expect(html).toContain("cursor-default");
-    expect(html).toContain("px-[0.85rem]");
+    expect(html).toContain("px-[0.65rem]");
     expect(html).toContain("py-[0.2rem]");
+    expect(html).toContain("rounded-[var(--radius-link)]");
   });
 
   it("CopyIdButton displays credential ID and copy affordance", () => {
