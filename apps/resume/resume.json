@@ -4,7 +4,7 @@
     "name": "Nour Al Hazzouri",
     "label": "Web Developer",
     "email": "nour.alhazzouri@tripoli.dev",
-    "summary": "IT student and self-taught web developer working toward becoming a full-stack software engineer. I am completing my IT degree at IPNET Tripoli while following a project-driven full-stack roadmap: The Odin Project, then React and Next.js. I led teams of five through two TechTalks internships and use AI-assisted development tools. I am driven by clean code, structured learning, and strong computer science foundations. Seeking a junior full-stack developer role.",
+    "summary": "Lebanese IT student and web developer based in Tripoli with hands-on experience leading teams of five across two TechTalks internships, shipping full-stack web apps with AI-assisted workflows, and building strong foundations in computer science and modern JavaScript.",
     "location": {
       "city": "Tripoli",
       "region": "North Governorate",
@@ -79,14 +79,8 @@
       "position": "Ambassador",
       "startDate": "2025-09",
       "endDate": "2026-02",
-      "summary": "Expanded TechTalks' community reach through local networking, social media, and online workshops.",
+      "summary": "Awarded the honorary Champion title after completing the first internship program, then selected as an Ambassador to expand TechTalks' community reach through local networking and social media.",
       "inPdf": true
-    },
-    {
-      "organization": "TechTalks",
-      "position": "Champion",
-      "summary": "Admitted as a champion on completing the first internship (listed on TechTalks' main website).",
-      "inPdf": false
     }
   ],
   "education": [
@@ -121,8 +115,7 @@
       "name": "Web development",
       "keywords": [
         "HTML5",
-        "CSS (Flexbox)",
-        "Bootstrap",
+        "CSS3",
         "JavaScript (ES6+)",
         "Next.js",
         "Flask"
@@ -254,7 +247,7 @@
     },
     {
       "name": "AI Foundations: How Artificial Intelligence Works",
-      "issuer": "IBM (on Coursera)",
+      "issuer": "Coursera (IBM)",
       "date": "2024-04",
       "url": "https://coursera.org/account/accomplishments/verify/JKC64ARP63JL",
       "inPdf": false
@@ -263,6 +256,7 @@
       "name": "Ambassador Program Completion",
       "issuer": "TechTalks",
       "date": "2026-02",
+      "url": "https://lnkd.in/p/dxM-YzJ9",
       "inPdf": false
     }
   ],
@@ -270,17 +264,17 @@
     {
       "language": "Arabic",
       "fluency": "Native",
-      "inPdf": true
+      "inPdf": false
     },
     {
       "language": "English",
       "fluency": "Professional working proficiency (EF SET 70/100)",
-      "inPdf": true
+      "inPdf": false
     },
     {
       "language": "French",
       "fluency": "Elementary",
-      "inPdf": true
+      "inPdf": false
     }
   ],
   "projects": [

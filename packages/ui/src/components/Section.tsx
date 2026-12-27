@@ -30,7 +30,7 @@ export function Section({
       tabIndex={-1}
       className={[
         "scroll-mt-[1rem]",
-        compact ? "py-[2rem]" : "min-h-[78vh] pt-[5rem] pb-[3rem]",
+        compact ? "py-[1.75rem]" : "py-[3rem] min-[700px]:py-[3.5rem]",
         className,
       ]
         .filter(Boolean)

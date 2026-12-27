@@ -6,7 +6,7 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
 
 export function Tag({ highlighted = false, className, ...props }: TagProps) {
   const classes = [
-    "inline-flex items-center rounded-[var(--radius-pill)] border px-[0.7rem] py-[0.05rem] text-[0.85rem]",
+    "inline-flex cursor-default items-center rounded-[var(--radius-pill)] border px-[0.85rem] py-[0.2rem] text-[0.85rem] transition-colors hover:border-[var(--accent)] hover:text-[var(--text)]",
     highlighted
       ? "border-[var(--accent)] text-[var(--text)]"
       : "border-[var(--line)] text-[var(--muted)]",

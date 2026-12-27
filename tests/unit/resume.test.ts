@@ -39,11 +39,15 @@ describe("resume.json and Zod schema", () => {
     );
     expect(thirdInternship?.url).toBeUndefined();
     expect(claudeCourse?.url).toBeUndefined();
-    expect(ambassadorCert?.url).toBeUndefined();
+    expect(ambassadorCert?.url).toBe("https://lnkd.in/p/dxM-YzJ9");
 
-    const champion = resume.volunteer.find((v) => v.position === "Champion");
-    expect(champion?.startDate).toBeUndefined();
-    expect(champion?.endDate).toBeUndefined();
+    const ambassador = resume.volunteer.find((v) => v.position === "Ambassador");
+    expect(ambassador?.summary).toContain("Champion");
+    expect(resume.volunteer.some((v) => v.position === "Champion")).toBe(false);
+    expect(resume.languages.every((l) => l.inPdf === false)).toBe(true);
+    expect(
+      resume.certificates.find((c) => c.name.includes("AI Foundations"))?.issuer,
+    ).toBe("Coursera (IBM)");
   });
 
   test.each([

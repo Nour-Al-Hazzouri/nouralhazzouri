@@ -6,6 +6,7 @@ import {
   buttonClasses,
   type SectionItem,
 } from "@nour/ui";
+import { CopyIdButton } from "../components/CopyIdButton";
 import { loadResume } from "../data/loadResume";
 import type { AiLevel } from "../data/schema";
 
@@ -101,6 +102,14 @@ export default function ResumePage() {
               className={buttonClasses("primary")}
             >
               Download PDF
+            </a>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClasses("secondary")}
+            >
+              Preview PDF
             </a>
           </div>
 
@@ -238,17 +247,34 @@ export default function ResumePage() {
                       {cert.name}
                     </h3>
                     <p className="mt-1 mb-0 text-[0.95rem] text-[var(--muted)] [overflow-wrap:anywhere]">
-                      {[cert.issuer, cert.date, cert.credentialId]
-                        .filter(Boolean)
-                        .join(" · ")}
+                      {[cert.issuer, cert.date].filter(Boolean).join(" · ")}
                     </p>
+                    {cert.credentialId ? (
+                      <div className="mt-3 flex flex-wrap items-center gap-3 text-[0.95rem]">
+                        <CopyIdButton value={cert.credentialId} />
+                        {cert.issuer === "TechTalks" ? (
+                          <a
+                            href="https://verify.techtalkslb.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
+                          >
+                            Verify on TechTalks
+                          </a>
+                        ) : null}
+                      </div>
+                    ) : null}
                     {cert.url ? (
                       <p className="mt-2 mb-0 text-[0.95rem]">
                         <a
                           href={cert.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
                         >
-                          Verify
+                          {cert.issuer === "TechTalks"
+                            ? "View announcement"
+                            : "Verify"}
                         </a>
                       </p>
                     ) : null}
@@ -285,6 +311,11 @@ export default function ResumePage() {
                       <p className="mt-1 mb-0 text-[0.95rem] text-[var(--muted)] [overflow-wrap:anywhere]">
                         {[entry.organization, dates].filter(Boolean).join(" · ")}
                       </p>
+                      {entry.summary ? (
+                        <p className="mt-2 mb-0 text-[0.95rem] text-[var(--text)] [overflow-wrap:anywhere]">
+                          {entry.summary}
+                        </p>
+                      ) : null}
                     </Card>
                   </li>
                 );

@@ -92,11 +92,11 @@ describe("ProjectEntry Zod schema", () => {
 });
 
 describe("portfolio data selectors", () => {
-  it("returns Majorly, Pharmy, and Battleship as featured projects", () => {
+  it("returns nouralhazzouri, Majorly, and Pharmy as featured projects", () => {
     expect(getFeaturedProjects().map((p) => p.slug)).toEqual([
+      "nouralhazzouri",
       "majorly",
       "pharmy",
-      "battleship",
     ]);
   });
 
@@ -104,11 +104,13 @@ describe("portfolio data selectors", () => {
     expect(getProjectsByCategory("internship").map((p) => p.slug)).toEqual([
       "pharmy",
       "giveleb",
+      "techtalks-assignments",
     ]);
     expect(
       getProjectsByCategory("the-odin-project").map((p) => p.slug),
     ).toEqual(["battleship", "foundations"]);
     expect(getProjectsByCategory("personal").map((p) => p.slug)).toEqual([
+      "nouralhazzouri",
       "majorly",
       "jezdan",
     ]);
@@ -117,5 +119,28 @@ describe("portfolio data selectors", () => {
   it("returns a project for known slug and undefined for unknown slug", () => {
     expect(getProjectBySlug("majorly")?.name).toBe("Majorly");
     expect(getProjectBySlug("does-not-exist")).toBeUndefined();
+  });
+
+  it("enforces pre-V1 content rules across featured, TechTalks, and Foundations", () => {
+    const featured = getFeaturedProjects();
+    expect(featured.every((p) => Boolean(p.featuredReason))).toBe(true);
+    expect(getProjectBySlug("nouralhazzouri")?.liveUrl).toBeUndefined();
+    expect(getProjectBySlug("majorly")?.notes).toContain("O*NET 29.1");
+    expect(getProjectBySlug("majorly")?.notes).toContain("ESCO");
+    expect(getProjectBySlug("majorly")?.notes).toContain("Lightcast");
+    expect(getProjectBySlug("techtalks-assignments")?.sourceLabel).toBe(
+      "TechTalks",
+    );
+
+    const foundations = getProjectBySlug("foundations");
+    expect(foundations?.groupedRepos).toHaveLength(19);
+    expect(
+      foundations?.groupedRepos?.some((r) =>
+        r.name.includes("techtalks"),
+      ),
+    ).toBe(false);
+    expect(
+      foundations?.groupedRepos?.filter((r) => Boolean(r.liveUrl)).length,
+    ).toBe(12);
   });
 });
