@@ -1,6 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { IndexPill, NotFound } from "@nour/ui";
+import { FEATURED_PROJECTS, IndexPill, NotFound } from "@nour/ui";
 import { loadResume, parseResume } from "../../apps/resume/src/data/loadResume";
 import { resumeSchema, type Resume } from "../../apps/resume/src/data/schema";
 
@@ -19,7 +19,11 @@ describe("resume.json and Zod schema", () => {
     expect(resume.certificates.length).toBeGreaterThan(0);
     expect(resume.languages.length).toBeGreaterThan(0);
     expect(resume.volunteer.length).toBeGreaterThan(0);
-    expect(resume.projects).toHaveLength(3);
+    expect(FEATURED_PROJECTS.map((p) => p.slug)).toEqual([
+      "nouralhazzouri",
+      "majorly",
+      "pharmy",
+    ]);
   });
 
   test("resume.json omits open FILL fields and never contains private fields", () => {
@@ -39,11 +43,15 @@ describe("resume.json and Zod schema", () => {
     );
     expect(thirdInternship?.url).toBeUndefined();
     expect(claudeCourse?.url).toBeUndefined();
-    expect(ambassadorCert?.url).toBeUndefined();
+    expect(ambassadorCert?.url).toBe("https://lnkd.in/p/dxM-YzJ9");
 
-    const champion = resume.volunteer.find((v) => v.position === "Champion");
-    expect(champion?.startDate).toBeUndefined();
-    expect(champion?.endDate).toBeUndefined();
+    const ambassador = resume.volunteer.find((v) => v.position === "Ambassador");
+    expect(ambassador?.summary).toContain("Champion");
+    expect(resume.volunteer.some((v) => v.position === "Champion")).toBe(false);
+    expect(resume.languages.every((l) => l.inPdf === false)).toBe(true);
+    expect(
+      resume.certificates.find((c) => c.name.includes("AI Foundations"))?.issuer,
+    ).toBe("Coursera (IBM)");
   });
 
   test.each([
@@ -127,14 +135,10 @@ describe("resume.json and Zod schema", () => {
     expect(resumeSchema.safeParse(invalid).success).toBe(false);
   });
 
-  test("rejects invalid aiLevel on work and projects", () => {
+  test("rejects invalid aiLevel on work", () => {
     const badWork = cloneResume();
     (badWork.work as Array<Record<string, unknown>>)[0].aiLevel = "mostly";
     expect(resumeSchema.safeParse(badWork).success).toBe(false);
-
-    const badProject = cloneResume();
-    (badProject.projects as Array<Record<string, unknown>>)[0].aiLevel = "ai";
-    expect(resumeSchema.safeParse(badProject).success).toBe(false);
   });
 
   test.each(["expert", "", null, undefined])(

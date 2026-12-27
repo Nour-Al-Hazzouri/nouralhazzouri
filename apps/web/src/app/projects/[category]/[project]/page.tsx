@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumb, SiteNavigation, Tag } from "@nour/ui";
+import { Breadcrumb, SiteFooter, SiteNavigation, Tag } from "@nour/ui";
 import { AI_LEVEL_LABELS, isAiAssisted } from "@/data/labels";
 import {
   getAllCategories,
@@ -39,7 +39,7 @@ export default async function ProjectDetailPage({
       {/* Open item: hiding SectionRail/IndexPill on detail pages via sections={[]} */}
       <SiteNavigation currentSite="web" sections={[]} includeNotes={false} />
 
-      <main id="main-content" className="page-column pt-[5.5rem] pb-[3rem]">
+      <main id="main-content" className="page-column pt-[5.5rem]">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
@@ -60,6 +60,7 @@ export default async function ProjectDetailPage({
             </Tag>
           ) : null}
           <Tag>{categoryLabel}</Tag>
+          {project.sourceLabel ? <Tag>{project.sourceLabel}</Tag> : null}
         </div>
 
         <section className="py-[2rem]">
@@ -70,6 +71,30 @@ export default async function ProjectDetailPage({
                 {project.summary}
               </dd>
             </div>
+
+            {project.featuredReason ? (
+              <div>
+                <dt className="font-bold text-[var(--text)]">Context</dt>
+                <dd className="m-0 mt-1 text-[var(--muted)]">
+                  {project.featuredReason}
+                </dd>
+              </div>
+            ) : null}
+
+            {project.highlights && project.highlights.length > 0 ? (
+              <div>
+                <dt className="font-bold text-[var(--text)]">
+                  Highlights &amp; details
+                </dt>
+                <dd className="m-0 mt-1">
+                  <ul className="m-0 grid list-disc gap-1.5 pl-5 text-[var(--muted)]">
+                    {project.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ) : null}
 
             <div>
               <dt className="font-bold text-[var(--text)]">My role</dt>
@@ -146,45 +171,84 @@ export default async function ProjectDetailPage({
                   <table className="w-full border-collapse text-left text-[0.92rem]">
                     <thead>
                       <tr className="border-b border-[var(--line)] text-[var(--text)]">
-                        <th className="py-2 pr-3 font-bold">Repo</th>
+                        <th className="py-2 pr-3 font-bold">Project</th>
                         <th className="py-2 pr-3 font-bold">Notes</th>
-                        <th className="py-2 font-bold">Links</th>
+                        <th className="hidden py-2 font-bold min-[700px]:table-cell">
+                          Links
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
-                      {project.groupedRepos.map((repo) => (
-                        <tr
-                          key={repo.name}
-                          className="border-b border-[var(--line)] align-top"
-                        >
-                          <td className="py-2 pr-3 font-bold text-[var(--text)] [overflow-wrap:anywhere]">
-                            {repo.name}
-                          </td>
-                          <td className="py-2 pr-3 text-[var(--muted)]">
-                            {repo.summary ?? "—"}
-                          </td>
-                          <td className="py-2">
-                            <div className="flex flex-col gap-1">
-                              <a
-                                href={repo.repoUrl}
-                                className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
-                              >
-                                Repo
-                              </a>
+                      {project.groupedRepos.map((repo) => {
+                        const shortName = repo.name.replace(/^odin_/, "");
+                        return (
+                          <tr
+                            key={repo.name}
+                            className="border-b border-[var(--line)] align-top"
+                          >
+                            <td className="py-2 pr-3 font-bold text-[var(--text)] [overflow-wrap:anywhere]">
                               {repo.liveUrl ? (
                                 <a
                                   href={repo.liveUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
                                   className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
                                 >
-                                  Live
+                                  {shortName}
                                 </a>
-                              ) : null}
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
+                              ) : (
+                                shortName
+                              )}
+                            </td>
+                            <td className="py-2 pr-3 text-[var(--muted)]">
+                              {repo.summary ?? "—"}
+                            </td>
+                            <td className="hidden py-2 min-[700px]:table-cell">
+                              <div className="flex flex-col gap-1">
+                                <a
+                                  href={repo.repoUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
+                                >
+                                  Repo
+                                </a>
+                                {repo.liveUrl ? (
+                                  <a
+                                    href={repo.liveUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
+                                  >
+                                    Live
+                                  </a>
+                                ) : null}
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
+                  <div className="mt-4 min-[700px]:hidden">
+                    <p className="m-0 mb-2 font-bold text-[var(--text)]">
+                      Repo Links
+                    </p>
+                    <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[0.92rem]">
+                      {project.groupedRepos.map((repo) => (
+                        <li key={repo.name}>
+                          <a
+                            href={repo.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[36px] items-center text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
+                          >
+                            {repo.name.replace(/^odin_/, "")}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </dd>
               </div>
             ) : null}
@@ -199,6 +263,8 @@ export default async function ProjectDetailPage({
             Back to projects
           </Link>
         </div>
+
+        <SiteFooter currentSite="web" includeNotes={false} />
       </main>
     </>
   );

@@ -8,6 +8,7 @@ import {
   Chip,
   ExpandableRow,
   Section,
+  SiteFooter,
   SiteNavigation,
   Tag,
   type SectionItem,
@@ -151,6 +152,11 @@ export function ProjectsBrowser({
                   <p className="mt-2 mb-0 text-[var(--muted)]">
                     {project.summary}
                   </p>
+                  {project.featuredReason ? (
+                    <p className="mt-2 mb-0 text-[0.95rem] text-[var(--text)]">
+                      {project.featuredReason}
+                    </p>
+                  ) : null}
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Tag>{project.stack.slice(0, 3).join(" / ")}</Tag>
                     {project.aiLevel ? (
@@ -159,6 +165,9 @@ export function ProjectsBrowser({
                       </Tag>
                     ) : null}
                     <Tag>{categoryNameBySlug.get(project.category)}</Tag>
+                    {project.sourceLabel ? (
+                      <Tag>{project.sourceLabel}</Tag>
+                    ) : null}
                   </div>
                 </Card>
               </li>
@@ -217,6 +226,7 @@ export function ProjectsBrowser({
                 const subtitleParts = [
                   project.stack.slice(0, 3).join(", "),
                   project.aiLevel ? AI_LEVEL_LABELS[project.aiLevel] : null,
+                  project.sourceLabel ?? null,
                 ].filter(Boolean);
 
                 return (
@@ -288,45 +298,87 @@ export function ProjectsBrowser({
                             <table className="w-full border-collapse text-left text-[0.92rem]">
                               <thead>
                                 <tr className="border-b border-[var(--line)] text-[var(--text)]">
-                                  <th className="py-2 pr-3 font-bold">Repo</th>
+                                  <th className="py-2 pr-3 font-bold">Project</th>
                                   <th className="py-2 pr-3 font-bold">Notes</th>
-                                  <th className="py-2 font-bold">Links</th>
+                                  <th className="hidden py-2 font-bold min-[700px]:table-cell">
+                                    Links
+                                  </th>
                                 </tr>
                               </thead>
                               <tbody>
-                                {project.groupedRepos.map((repo) => (
-                                  <tr
-                                    key={repo.name}
-                                    className="border-b border-[var(--line)] align-top"
-                                  >
-                                    <td className="py-2 pr-3 font-bold text-[var(--text)] [overflow-wrap:anywhere]">
-                                      {repo.name}
-                                    </td>
-                                    <td className="py-2 pr-3 text-[var(--muted)]">
-                                      {repo.summary ?? "—"}
-                                    </td>
-                                    <td className="py-2">
-                                      <div className="flex flex-col gap-1">
-                                        <a
-                                          href={repo.repoUrl}
-                                          className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
-                                        >
-                                          Repo
-                                        </a>
+                                {project.groupedRepos.map((repo) => {
+                                  const shortName = repo.name.replace(
+                                    /^odin_/,
+                                    "",
+                                  );
+                                  return (
+                                    <tr
+                                      key={repo.name}
+                                      className="border-b border-[var(--line)] align-top"
+                                    >
+                                      <td className="py-2 pr-3 font-bold text-[var(--text)] [overflow-wrap:anywhere]">
                                         {repo.liveUrl ? (
                                           <a
                                             href={repo.liveUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
                                             className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
                                           >
-                                            Live
+                                            {shortName}
                                           </a>
-                                        ) : null}
-                                      </div>
-                                    </td>
-                                  </tr>
-                                ))}
+                                        ) : (
+                                          shortName
+                                        )}
+                                      </td>
+                                      <td className="py-2 pr-3 text-[var(--muted)]">
+                                        {repo.summary ?? "—"}
+                                      </td>
+                                      <td className="hidden py-2 min-[700px]:table-cell">
+                                        <div className="flex flex-col gap-1">
+                                          <a
+                                            href={repo.repoUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
+                                          >
+                                            Repo
+                                          </a>
+                                          {repo.liveUrl ? (
+                                            <a
+                                              href={repo.liveUrl}
+                                              target="_blank"
+                                              rel="noopener noreferrer"
+                                              className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
+                                            >
+                                              Live
+                                            </a>
+                                          ) : null}
+                                        </div>
+                                      </td>
+                                    </tr>
+                                  );
+                                })}
                               </tbody>
                             </table>
+                            <div className="mt-4 min-[700px]:hidden">
+                              <p className="m-0 mb-2 font-bold text-[var(--text)]">
+                                Repo Links
+                              </p>
+                              <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[0.92rem]">
+                                {project.groupedRepos.map((repo) => (
+                                  <li key={repo.name}>
+                                    <a
+                                      href={repo.repoUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex min-h-[36px] items-center text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
+                                    >
+                                      {repo.name.replace(/^odin_/, "")}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
                           </dd>
                         </div>
                       ) : null}
@@ -346,6 +398,8 @@ export function ProjectsBrowser({
             </div>
           </div>
         </Section>
+
+        <SiteFooter currentSite="web" includeNotes={false} />
       </main>
     </>
   );

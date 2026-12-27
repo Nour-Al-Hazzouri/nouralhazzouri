@@ -14,9 +14,18 @@ test("landing page has no projects, hero annotation, and navigates to /projects"
   await expect(page.getByText("Pharmy")).toHaveCount(0);
   await expect(page.getByText("Battleship")).toHaveCount(0);
 
+  // Shared footer shows clean labels and handwritten current-page indicator.
+  await expect(page.locator("footer")).toContainText("Home");
+  await expect(page.locator("footer")).toContainText("Resume");
+  await expect(page.locator("footer")).toContainText("You're currently here");
+
   await page.getByRole("link", { name: "See my projects" }).click();
   await expect(page).toHaveURL(/\/projects\/?$/);
   await expect(page.getByRole("heading", { name: "Featured" })).toBeVisible();
+  const featuredHeadings = await page
+    .locator("#featured h3")
+    .allTextContents();
+  expect(featuredHeadings).toEqual(["nouralhazzouri", "Majorly", "Pharmy"]);
 });
 
 test("projects browser toggle, chip switching, and status announcements", async ({
@@ -50,9 +59,29 @@ test("direct load of category and detail page with Back to projects", async ({
 
   await page.goto("/projects/personal/majorly");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Majorly");
+  await expect(page.locator("main")).toContainText("O*NET 29.1");
   await page.getByRole("link", { name: "Back to projects" }).click();
   await expect(page).toHaveURL(/\/projects\/personal\/?$/);
   await expect(page.getByRole("status")).toContainText("Showing Personal:");
+});
+
+test("foundations uses 2-column table + stacked Repo Links on mobile", async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/projects/the-odin-project/foundations");
+
+  await expect(page.getByText("Repo Links")).toBeVisible();
+  await expect(
+    page.locator("table thead th", { hasText: "Links" }),
+  ).toBeHidden();
+  await expect(
+    page.locator("table tbody tr").first().locator("td").first(),
+  ).toHaveText("recipes");
+
+  const svgRes = await request.get("/lebanon-map.svg");
+  expect(svgRes.status()).toBe(200);
 });
 
 for (const route of [

@@ -16,7 +16,7 @@ export interface SectionItem {
 }
 
 export const SITES: readonly SiteLink[] = [
-  { id: "web", label: "Home & portfolio", href: "https://nouralhazzouri.com" },
+  { id: "web", label: "Home", href: "https://nouralhazzouri.com" },
   { id: "resume", label: "Resume", href: "https://resume.nouralhazzouri.com" },
   { id: "notes", label: "Notes", href: "https://notes.nouralhazzouri.com" },
 ];

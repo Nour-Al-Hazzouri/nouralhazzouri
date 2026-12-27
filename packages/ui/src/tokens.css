@@ -26,6 +26,9 @@ html {
 
 body {
   background-color: var(--bg);
+  background-image: url("/lebanon-map.svg");
+  background-repeat: repeat;
+  background-size: 720px 720px;
   color: var(--text);
   font-size: 1.0625rem;
   line-height: 1.65;
@@ -62,6 +65,9 @@ section[tabindex="-1"]:focus {
 
 /* Base centered column layout (1rem padding below 400px is still Proposed) */
 .page-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   width: 100%;
   max-width: 46rem;
   margin-inline: auto;

@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Card,
   Section,
-  SITES,
+  SiteFooter,
   SiteNavigation,
   buttonClasses,
   type SectionItem,
@@ -13,7 +12,6 @@ import profilePic from "../../../../packages/ui/nour_al_hazzouri_pfp.png";
 const LANDING_SECTIONS: readonly SectionItem[] = [
   { id: "home", label: "Home" },
   { id: "about", label: "About me" },
-  { id: "site", label: "About this site" },
 ];
 
 export default function HomePage() {
@@ -30,7 +28,7 @@ export default function HomePage() {
           id="home"
           aria-labelledby="home-heading"
           tabIndex={-1}
-          className="flex min-h-screen scroll-mt-[1rem] flex-col items-center justify-center py-[5rem] text-center"
+          className="flex min-h-[72vh] scroll-mt-[1rem] flex-col items-center justify-center py-[3rem] text-center"
         >
           <div className="mb-8 flex max-w-full flex-col-reverse items-center justify-center gap-3 min-[700px]:flex-row min-[700px]:gap-5">
             <Image
@@ -98,9 +96,8 @@ export default function HomePage() {
             Nour Al Hazzouri
           </h1>
 
-          {/* Placeholder copy — replace with final hero line */}
           <p className="mt-4 mb-0 max-w-[34rem] text-[var(--muted)]">
-            [Placeholder] Full-stack web development student in North Lebanon.
+            LT Software Development student in North Lebanon.
           </p>
 
           <div className="mt-8">
@@ -114,53 +111,39 @@ export default function HomePage() {
           id="about"
           title="About me"
           note="a quick intro"
-          lead="[Placeholder] Short introduction about Nour will go here."
+          lead="Who am I?"
         >
-          <p className="m-0 max-w-[34rem] text-[var(--muted)]">
-            [Placeholder] Replace this section with final copy covering
-            background, focus in web development, and how projects are built.
-          </p>
+          <div className="grid max-w-[40rem] gap-4 text-[var(--muted)]">
+            <p className="m-0">
+              I&apos;m completing my formal IT degree at IPNET Tripoli while
+              following a self-taught, project-driven roadmap toward becoming a
+              full-stack software engineer. Alongside my studies, I&apos;m
+              working through The Odin Project and building real apps to strengthen
+              my programming habits and CS foundations.
+            </p>
+            <p className="m-0">
+              My focus spans semantic HTML5, modern CSS, and JavaScript (ES6+),
+              progressing into React, Next.js, strict TypeScript, software
+              architecture, and system design. I also use AI-assisted and agentic
+              engineering tools actively—treating them as collaborators under
+              clear specifications, review, and supervision.
+            </p>
+            <p className="m-0">
+              I&apos;m looking for junior developer roles, internships, or
+              open-source collaborations where I can contribute and grow with an
+              experienced team. Let&apos;s connect at{" "}
+              <a
+                href="mailto:nour.alhazzouri@tripoli.dev"
+                className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
+              >
+                nour.alhazzouri@tripoli.dev
+              </a>
+              .
+            </p>
+          </div>
         </Section>
 
-        <Section
-          id="site"
-          title="About this site"
-          note="how it's organized"
-          lead="My personal ecosystem is split into focused sites sharing the same navigation."
-        >
-          <ul className="m-0 grid list-none gap-4 p-0">
-            {SITES.filter((site) => site.id !== "notes").map((site) => {
-              const isCurrent = site.id === "web";
-              const hostname = new URL(site.href).host;
-
-              return (
-                <li key={site.id}>
-                  <Card>
-                    <h3 className="m-0 text-[1.15rem] font-bold [overflow-wrap:anywhere]">
-                      {isCurrent ? (
-                        <span className="text-[var(--text)]">{hostname}</span>
-                      ) : (
-                        <a
-                          href={site.href}
-                          className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
-                        >
-                          {hostname}
-                          <span className="sr-only">
-                            {" "}
-                            (opens a different site)
-                          </span>
-                        </a>
-                      )}
-                    </h3>
-                    <p className="mt-2 mb-0 text-[var(--muted)]">
-                      {site.label}
-                    </p>
-                  </Card>
-                </li>
-              );
-            })}
-          </ul>
-        </Section>
+        <SiteFooter currentSite="web" includeNotes={false} />
       </main>
     </>
   );

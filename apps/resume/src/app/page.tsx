@@ -1,23 +1,20 @@
 import {
   Card,
+  FEATURED_PROJECTS,
   Section,
+  SiteFooter,
   SiteNavigation,
   Tag,
   buttonClasses,
   type SectionItem,
 } from "@nour/ui";
+import { CopyIdButton } from "../components/CopyIdButton";
 import { loadResume } from "../data/loadResume";
 import type { AiLevel } from "../data/schema";
 
 const AI_LEVEL_LABELS: Record<Exclude<AiLevel, "none">, string> = {
   partial: "Hand-built with AI help",
   full: "AI-built from my specification",
-};
-
-const PORTFOLIO_PROJECT_LINKS: Record<string, string> = {
-  "Odin Battleship": "https://nouralhazzouri.com/projects/the-odin-project/#battleship",
-  Pharmy: "https://nouralhazzouri.com/projects/internship/#pharmy",
-  Majorly: "https://nouralhazzouri.com/projects/personal/#majorly",
 };
 
 function formatDateRange(startDate?: string, endDate?: string): string {
@@ -37,7 +34,6 @@ export default function ResumePage() {
     certificates,
     languages,
     volunteer,
-    projects,
     meta,
   } = resume;
 
@@ -57,7 +53,7 @@ export default function ResumePage() {
     sections.push({ id: "languages", label: "Languages" });
   if (volunteer.length > 0)
     sections.push({ id: "volunteering", label: "Volunteering" });
-  if (projects.length > 0)
+  if (FEATURED_PROJECTS.length > 0)
     sections.push({ id: "projects", label: "Featured projects" });
 
   return (
@@ -68,7 +64,7 @@ export default function ResumePage() {
         includeNotes={false}
       />
 
-      <main id="main-content" className="page-column pb-16">
+      <main id="main-content" className="page-column">
         <section
           id="top"
           aria-labelledby="top-heading"
@@ -102,6 +98,14 @@ export default function ResumePage() {
             >
               Download PDF
             </a>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClasses("secondary")}
+            >
+              Preview PDF
+            </a>
           </div>
 
           <ul
@@ -126,14 +130,6 @@ export default function ResumePage() {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href="https://nouralhazzouri.com"
-                className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
-              >
-                Portfolio
-              </a>
-            </li>
           </ul>
         </section>
 
@@ -238,17 +234,34 @@ export default function ResumePage() {
                       {cert.name}
                     </h3>
                     <p className="mt-1 mb-0 text-[0.95rem] text-[var(--muted)] [overflow-wrap:anywhere]">
-                      {[cert.issuer, cert.date, cert.credentialId]
-                        .filter(Boolean)
-                        .join(" · ")}
+                      {[cert.issuer, cert.date].filter(Boolean).join(" · ")}
                     </p>
+                    {cert.credentialId ? (
+                      <div className="mt-3 flex flex-wrap items-center gap-3 text-[0.95rem]">
+                        <CopyIdButton value={cert.credentialId} />
+                        {cert.issuer === "TechTalks" ? (
+                          <a
+                            href="https://verify.techtalkslb.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
+                          >
+                            Verify on TechTalks
+                          </a>
+                        ) : null}
+                      </div>
+                    ) : null}
                     {cert.url ? (
                       <p className="mt-2 mb-0 text-[0.95rem]">
                         <a
                           href={cert.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
                         >
-                          Verify
+                          {cert.issuer === "TechTalks"
+                            ? "View announcement"
+                            : "Verify"}
                         </a>
                       </p>
                     ) : null}
@@ -285,6 +298,11 @@ export default function ResumePage() {
                       <p className="mt-1 mb-0 text-[0.95rem] text-[var(--muted)] [overflow-wrap:anywhere]">
                         {[entry.organization, dates].filter(Boolean).join(" · ")}
                       </p>
+                      {entry.summary ? (
+                        <p className="mt-2 mb-0 text-[0.95rem] text-[var(--text)] [overflow-wrap:anywhere]">
+                          {entry.summary}
+                        </p>
+                      ) : null}
                     </Card>
                   </li>
                 );
@@ -293,46 +311,41 @@ export default function ResumePage() {
           </Section>
         ) : null}
 
-        {projects.length > 0 ? (
+        {FEATURED_PROJECTS.length > 0 ? (
           <Section id="projects" title="Featured projects" note="selected work">
             <ul className="m-0 grid list-none gap-4 p-0">
-              {projects.map((project) => {
-                const portfolioUrl =
-                  PORTFOLIO_PROJECT_LINKS[project.name] ??
-                  "https://nouralhazzouri.com/projects/";
-                return (
-                  <li key={project.name}>
-                    <Card>
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <h3 className="m-0 text-[1.1rem] font-bold [overflow-wrap:anywhere]">
-                          {project.name}
-                        </h3>
-                        {project.aiLevel !== "none" ? (
-                          <Tag>{AI_LEVEL_LABELS[project.aiLevel]}</Tag>
-                        ) : null}
-                      </div>
-                      <p className="mt-2 mb-0 text-[var(--muted)] [overflow-wrap:anywhere]">
-                        {project.description}
-                      </p>
-                      <p className="mt-2 mb-0 text-[0.95rem]">
-                        <a
-                          href={portfolioUrl}
-                          className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
-                        >
-                          View on portfolio
-                        </a>
-                      </p>
-                    </Card>
-                  </li>
-                );
-              })}
+              {FEATURED_PROJECTS.map((project) => (
+                <li key={project.slug}>
+                  <Card>
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <h3 className="m-0 text-[1.1rem] font-bold [overflow-wrap:anywhere]">
+                        {project.name}
+                      </h3>
+                      {project.aiLevel !== "none" ? (
+                        <Tag>{AI_LEVEL_LABELS[project.aiLevel]}</Tag>
+                      ) : null}
+                    </div>
+                    <p className="mt-2 mb-0 text-[var(--muted)] [overflow-wrap:anywhere]">
+                      {project.description}
+                    </p>
+                    <p className="mt-2 mb-0 text-[0.95rem]">
+                      <a
+                        href={project.portfolioUrl}
+                        className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
+                      >
+                        View on portfolio
+                      </a>
+                    </p>
+                  </Card>
+                </li>
+              ))}
             </ul>
           </Section>
         ) : null}
 
-        <footer className="mt-12 border-t border-[var(--line)] pt-6 text-[0.9rem] text-[var(--muted)]">
+        <SiteFooter currentSite="resume" includeNotes={false}>
           Last updated: {meta.lastModified}
-        </footer>
+        </SiteFooter>
       </main>
     </>
   );

@@ -7,6 +7,7 @@ import {
   Text,
   View,
 } from "@react-pdf/renderer";
+import { FEATURED_PROJECTS } from "@nour/ui";
 import type { AiLevel, Resume } from "../data/schema";
 
 const AI_LEVEL_LABELS: Record<Exclude<AiLevel, "none">, string> = {
@@ -107,7 +108,7 @@ export function ResumePdf({ resume }: { resume: Resume }) {
   );
   const languages = resume.languages.filter((item) => item.inPdf !== false);
   const volunteer = resume.volunteer.filter((item) => item.inPdf !== false);
-  const projects = resume.projects.filter((item) => item.inPdf !== false);
+  const projects = FEATURED_PROJECTS;
 
   const locationText = [basics.location.city, basics.location.region, "Lebanon"]
     .filter(Boolean)
@@ -296,19 +297,11 @@ export function ResumePdf({ resume }: { resume: Resume }) {
                     {aiLabel ? ` [${aiLabel}]` : ""}
                   </Text>
                   <Text>{project.description}</Text>
-                  {project.url || project.repoUrl ? (
+                  {project.repoUrl ? (
                     <Text style={styles.entryMeta}>
-                      {project.url ? (
-                        <Link src={project.url} style={styles.link}>
-                          Live Demo
-                        </Link>
-                      ) : null}
-                      {project.url && project.repoUrl ? " | " : null}
-                      {project.repoUrl ? (
-                        <Link src={project.repoUrl} style={styles.link}>
-                          Repository
-                        </Link>
-                      ) : null}
+                      <Link src={project.repoUrl} style={styles.link}>
+                        Repository
+                      </Link>
                     </Text>
                   ) : null}
                 </View>

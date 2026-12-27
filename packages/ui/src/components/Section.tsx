@@ -30,7 +30,7 @@ export function Section({
       tabIndex={-1}
       className={[
         "scroll-mt-[1rem]",
-        compact ? "py-[2rem]" : "min-h-[78vh] pt-[5rem] pb-[3rem]",
+        compact ? "py-[1.25rem]" : "py-[1.75rem] min-[700px]:py-[2rem]",
         className,
       ]
         .filter(Boolean)
@@ -48,7 +48,7 @@ export function Section({
       {lead ? (
         <p className="mt-3 mb-0 max-w-[34rem] text-[var(--muted)]">{lead}</p>
       ) : null}
-      <div className="mt-6">{children}</div>
+      <div className="mt-4">{children}</div>
     </section>
   );
 }

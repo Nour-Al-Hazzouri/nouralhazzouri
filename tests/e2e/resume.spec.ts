@@ -26,6 +26,11 @@ test("first screen shows identity, Download PDF returns 200 PDF, and no photo/te
   await expect(pdfLink).toBeVisible();
   await expect(pdfLink).toHaveAttribute("href", "/resume.pdf");
 
+  const previewLink = page.getByRole("link", { name: "Preview PDF" });
+  await expect(previewLink).toBeVisible();
+  await expect(previewLink).toHaveAttribute("href", "/resume.pdf");
+  await expect(previewLink).toHaveAttribute("target", "_blank");
+
   const pdfBox = await pdfLink.boundingBox();
   const viewport = page.viewportSize();
   expect(pdfBox).not.toBeNull();
@@ -44,6 +49,7 @@ test("first screen shows identity, Download PDF returns 200 PDF, and no photo/te
 
 test("all 9 sections exist in order with tabindex=-1 and expected content rules", async ({
   page,
+  request,
 }) => {
   await page.goto("/");
 
@@ -67,8 +73,22 @@ test("all 9 sections exist in order with tabindex=-1 and expected content rules"
   expect(languagesText).not.toContain("EF SET");
   expect(languagesText).not.toContain("Native");
 
-  // Certificates show Verify links only when URL exists (5 of 8 certificates).
-  await expect(page.locator("#certificates").getByRole("link", { name: "Verify" })).toHaveCount(5);
+  // Certificates show Verify links for Harvard/Coursera, Verify on TechTalks + Copy ID, and announcement link.
+  await expect(
+    page.locator("#certificates").getByRole("link", { name: "Verify", exact: true }),
+  ).toHaveCount(5);
+  await expect(
+    page.locator("#certificates").getByRole("link", { name: "Verify on TechTalks" }),
+  ).toHaveCount(2);
+  await expect(
+    page.locator("#certificates").getByRole("button", { name: /Copy/ }),
+  ).toHaveCount(2);
+  await expect(
+    page.locator("#certificates").getByRole("link", { name: "View announcement" }),
+  ).toHaveCount(1);
+
+  const svgRes = await request.get("/lebanon-map.svg");
+  expect(svgRes.status()).toBe(200);
 
   // Footer shows Last updated date from meta.lastModified.
   await expect(page.locator("footer")).toContainText("Last updated:");
