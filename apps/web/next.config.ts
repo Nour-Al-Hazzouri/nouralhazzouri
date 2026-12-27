@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   transpilePackages: ["@nour/ui"],
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
 };
 
 export default nextConfig;

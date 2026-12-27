@@ -8,11 +8,11 @@ Create the JSON Resume v1.0.0 schema, strict build-time privacy validation, and 
 - `docs/resume/resume-content-context.md`
 
 ## Sub-tasks
-- [ ] Define Zod schema in `apps/resume/src/data/schema.ts` for JSON Resume v1.0.0 sections used (`basics`, `work`, `volunteer`, `education`, `skills`, `certificates`, `languages`, `projects`, `meta`) plus custom fields `aiLevel` (`none` | `partial` | `full`) and `inPdf` (boolean).
-- [ ] Enforce **privacy gate**: fail validation immediately if `basics.phone`, `basics.location.address`, or `basics.location.postalCode` is present (even as an empty string or null).
-- [ ] Enforce ISO 8601 `YYYY-MM` date format; no proficiency `level` on `skills`.
-- [ ] Populate `apps/resume/resume.json` strictly from `resume-content-context.md` — leave missing URLs/dates as omitted or `TBD` noted outside the file (never commit phone, street address, or postal code).
-- [ ] Add loader helper `loadResume()` that reads and validates `resume.json` at build time and fails the build on any error.
+- [x] Define Zod schema in `apps/resume/src/data/schema.ts` for JSON Resume v1.0.0 sections used (`basics`, `work`, `volunteer`, `education`, `skills`, `certificates`, `languages`, `projects`, `meta`) plus custom fields `aiLevel` (`none` | `partial` | `full`) and `inPdf` (boolean).
+- [x] Enforce **privacy gate**: fail validation immediately if `basics.phone`, `basics.location.address`, or `basics.location.postalCode` is present (even as an empty string or null).
+- [x] Enforce ISO 8601 `YYYY-MM` date format; no proficiency `level` on `skills`.
+- [x] Populate `apps/resume/resume.json` strictly from `resume-content-context.md` — leave missing URLs/dates as omitted or `TBD` noted outside the file (never commit phone, street address, or postal code).
+- [x] Add loader helper `loadResume()` that reads and validates `resume.json` at build time and fails the build on any error.
 
 ## Open items (do not invent)
 - TechTalks certificate URLs, EF SET URL and CEFR level, Champion dates.
