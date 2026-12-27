@@ -6,8 +6,11 @@ Status: **Implemented on `pre-v1` — ready for final review and PR**
 
 - [x] Applied finalized copy across landing (`apps/web`), projects (`apps/web`), and resume (`apps/resume`) from `docs/private/pre-v1/all-site-content.md`.
 - [x] Re-fetched GitHub READMEs and repo metadata via `gh` to populate Majorly's 4 data sources (`O*NET 29.1`, `CIP 2020 – SOC 2018 Crosswalk`, `ESCO v1.2.1`, `Lightcast Open Skills API`), soft-skill/PM lists for AI-built projects, and all 19 Odin Foundations summaries + 12 live links.
-- [x] Featured projects ordered as `nouralhazzouri` (no live link), `majorly`, `pharmy` with natural prose context.
+- [x] Featured projects ordered as `nouralhazzouri` (no live link), `majorly`, `pharmy` with natural prose context, unified via `FEATURED_PROJECTS` in `packages/ui/src/lib/featured-projects.ts` across `apps/web`, `apps/resume`, and `ResumePdf`.
+- [x] Made `resumeSchema.projects` optional and removed the stale `projects` array from `apps/resume/resume.json`.
+- [x] Removed redundant `Portfolio` link from `apps/resume` header contact links.
 - [x] Split `techtalks-next.js-assignments` out of Foundations into `internship` with a `TechTalks` label.
+- [x] Moved `odin_todo-list` out of Foundations into its own `Todo List` entry under `Battleship` (18 Odin repos, 11 with live URLs).
 - [x] Differentiated full project detail pages from preview rows with `Context` and `Highlights & details`.
 - [x] Updated Foundations responsive table: short names everywhere, 2 columns on mobile (`Project` links to live preview in new tab when deployed) + stacked `Repo Links` section below.
 - [x] Added `Preview PDF` button, `CopyIdButton` + `Verify on TechTalks` link (`verify.techtalkslb.com`), Ambassador LinkedIn post link, consistent `Coursera (IBM)` naming, folded `Champion` into `Ambassador`, set `inPdf: false` on languages, and improved `Tag` padding + cursor/hover state.
