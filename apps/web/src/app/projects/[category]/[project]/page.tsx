@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumb, SiteNavigation, Tag } from "@nour/ui";
+import { Breadcrumb, SiteFooter, SiteNavigation, Tag } from "@nour/ui";
 import { AI_LEVEL_LABELS, isAiAssisted } from "@/data/labels";
 import {
   getAllCategories,
@@ -263,6 +263,8 @@ export default async function ProjectDetailPage({
             Back to projects
           </Link>
         </div>
+
+        <SiteFooter currentSite="web" includeNotes={false} />
       </main>
     </>
   );

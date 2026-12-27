@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Card,
   Section,
-  SITES,
+  SiteFooter,
   SiteNavigation,
   buttonClasses,
   type SectionItem,
@@ -13,7 +12,6 @@ import profilePic from "../../../../packages/ui/nour_al_hazzouri_pfp.png";
 const LANDING_SECTIONS: readonly SectionItem[] = [
   { id: "home", label: "Home" },
   { id: "about", label: "About me" },
-  { id: "site", label: "About this site" },
 ];
 
 export default function HomePage() {
@@ -145,72 +143,7 @@ export default function HomePage() {
           </div>
         </Section>
 
-        <Section
-          id="site"
-          title="About this site"
-          note="how it's organized"
-          lead="My personal ecosystem is split into focused sites sharing the same feel."
-        >
-          <ul className="m-0 grid list-none gap-4 p-0">
-            {SITES.filter((site) => site.id !== "notes").map((site) => {
-              const isCurrent = site.id === "web";
-
-              return (
-                <li key={site.id}>
-                  <Card>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="m-0 text-[1.15rem] font-bold [overflow-wrap:anywhere]">
-                        {isCurrent ? (
-                          <span className="text-[var(--text)]">
-                            {site.label}
-                          </span>
-                        ) : (
-                          <a
-                            href={site.href}
-                            className="text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4"
-                          >
-                            {site.label}
-                            <span className="sr-only">
-                              {" "}
-                              (opens a different site)
-                            </span>
-                          </a>
-                        )}
-                      </h3>
-                      {isCurrent ? (
-                        <span className="inline-flex items-center gap-1.5 text-[var(--accent)]">
-                          <svg
-                            aria-hidden="true"
-                            viewBox="0 0 36 18"
-                            fill="none"
-                            className="h-4 w-8 shrink-0"
-                          >
-                            <path
-                              d="M34 9 C24 6, 14 11, 4 9"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                            />
-                            <path
-                              d="M10 4 L3 9 L10 14"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                          <span className="font-handwriting -rotate-2 text-[1.25rem] leading-none">
-                            You&apos;re currently here
-                          </span>
-                        </span>
-                      ) : null}
-                    </div>
-                  </Card>
-                </li>
-              );
-            })}
-          </ul>
-        </Section>
+        <SiteFooter currentSite="web" includeNotes={false} />
       </main>
     </>
   );

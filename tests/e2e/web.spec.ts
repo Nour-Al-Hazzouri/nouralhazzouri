@@ -14,10 +14,10 @@ test("landing page has no projects, hero annotation, and navigates to /projects"
   await expect(page.getByText("Pharmy")).toHaveCount(0);
   await expect(page.getByText("Battleship")).toHaveCount(0);
 
-  // About this site shows clean labels and handwritten current-page indicator.
-  await expect(page.locator("#site")).toContainText("Home");
-  await expect(page.locator("#site")).toContainText("Resume");
-  await expect(page.locator("#site")).toContainText("You're currently here");
+  // Shared footer shows clean labels and handwritten current-page indicator.
+  await expect(page.locator("footer")).toContainText("Home");
+  await expect(page.locator("footer")).toContainText("Resume");
+  await expect(page.locator("footer")).toContainText("You're currently here");
 
   await page.getByRole("link", { name: "See my projects" }).click();
   await expect(page).toHaveURL(/\/projects\/?$/);

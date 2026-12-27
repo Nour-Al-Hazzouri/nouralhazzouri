@@ -23,9 +23,9 @@ Status: **Implemented on `pre-v1` — ready for final review and PR**
 
 ## 4. "About this site" links & shared footer
 
-- [x] Switched site cards on landing page from raw hostnames to clean labels (`Home`, `Resume`).
-- [x] Added handwritten `"You're currently here"` note with SVG arrow on the active `Home` card.
-- [ ] **Open for discussion:** Decide whether to keep `#site` on the landing page or replace/supplement it with a shared footer across all pages.
+- [x] Switched site cards from raw hostnames to clean labels (`Home`, `Resume`).
+- [x] Replaced `#site` with a shared `SiteFooter` component (`packages/ui/src/components/SiteFooter.tsx`) featuring a top divider line across `apps/web` and `apps/resume`.
+- [x] Positioned the handwritten `"You're currently here"` note + downward SVG arrow above the active site, with the accent underline strictly on the active page.
 
 ## 5. Testing & CI
 

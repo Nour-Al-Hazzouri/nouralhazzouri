@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Tag } from "@nour/ui";
+import { SiteFooter, Tag } from "@nour/ui";
 import { CopyIdButton } from "../../apps/resume/src/components/CopyIdButton";
 
 const ROOT = path.resolve(__dirname, "../..");
@@ -45,5 +45,26 @@ describe("pre-V1 UI additions", () => {
     expect(html).toContain("TT-INT-2025-053");
     expect(html).toContain("Copy");
     expect(html).toContain('type="button"');
+  });
+
+  it("SiteFooter puts current indicator and underline on the active site", () => {
+    const webHtml = renderToStaticMarkup(
+      React.createElement(SiteFooter, {
+        currentSite: "web",
+        includeNotes: false,
+      }),
+    );
+    expect(webHtml).toContain("You&#x27;re currently here");
+    expect(webHtml).toMatch(/aria-current="page"[^>]*underline[^>]*>Home<\/span>/);
+
+    const resumeHtml = renderToStaticMarkup(
+      React.createElement(SiteFooter, {
+        currentSite: "resume",
+        includeNotes: false,
+      }),
+    );
+    expect(resumeHtml).toMatch(
+      /aria-current="page"[^>]*underline[^>]*>Resume<\/span>/,
+    );
   });
 });

@@ -1,6 +1,7 @@
 import {
   Card,
   Section,
+  SiteFooter,
   SiteNavigation,
   Tag,
   buttonClasses,
@@ -361,9 +362,9 @@ export default function ResumePage() {
           </Section>
         ) : null}
 
-        <footer className="mt-12 border-t border-[var(--line)] pt-6 text-[0.9rem] text-[var(--muted)]">
+        <SiteFooter currentSite="resume" includeNotes={false}>
           Last updated: {meta.lastModified}
-        </footer>
+        </SiteFooter>
       </main>
     </>
   );

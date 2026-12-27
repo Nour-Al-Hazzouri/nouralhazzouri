@@ -8,6 +8,7 @@ import {
   Chip,
   ExpandableRow,
   Section,
+  SiteFooter,
   SiteNavigation,
   Tag,
   type SectionItem,
@@ -397,6 +398,8 @@ export function ProjectsBrowser({
             </div>
           </div>
         </Section>
+
+        <SiteFooter currentSite="web" includeNotes={false} />
       </main>
     </>
   );
