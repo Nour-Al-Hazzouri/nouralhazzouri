@@ -70,7 +70,7 @@
         "Hardware: teardown, diagnostics, cleaning, thermal paste replacement, and component replacement."
       ],
       "aiLevel": "none",
-      "inPdf": true
+      "inPdf": false
     }
   ],
   "volunteer": [
@@ -170,7 +170,7 @@
         "command line",
         "networking basics"
       ],
-      "inPdf": true
+      "inPdf": false
     },
     {
       "name": "Project work",

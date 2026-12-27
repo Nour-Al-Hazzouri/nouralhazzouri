@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, type KeyboardEvent } from "react";
 import type { SectionItem } from "../lib/sites";
 import { focusSection } from "../hooks/useActiveSection";
 
@@ -26,6 +26,15 @@ export function IndexPill({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const activeSection = sections.find((s) => s.id === activeId);
 
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape" && open) {
       event.preventDefault();
@@ -43,7 +52,7 @@ export function IndexPill({
         id={panelId}
         hidden={!open}
         className={[
-          "mb-[8px] rounded-[var(--radius-panel)] border border-[var(--line)] bg-[var(--panel)] p-[0.9rem] transition-[transform,opacity] duration-[160ms]",
+          "mb-[8px] max-h-[calc(100dvh-5.5rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-[var(--radius-panel)] border border-[var(--line)] bg-[var(--panel)] p-[0.9rem] transition-[transform,opacity] duration-[160ms]",
           open ? "translate-y-0 opacity-100" : "translate-y-[6px] opacity-0",
         ].join(" ")}
       >

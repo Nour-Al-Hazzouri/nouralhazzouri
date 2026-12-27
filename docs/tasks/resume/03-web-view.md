@@ -8,8 +8,8 @@ Build the single-page, designed, navigable web view of the resume using `package
 - `docs/general/shared-design-context.md` (sections 3–7)
 
 ## Sub-tasks
-- [ ] Wrap `apps/resume/src/app/layout.tsx` with fonts, `tokens.css`, `SkipLink`, and `MySitesPopover` (current site: `resume`).
-- [ ] Implement the 9 sections in exact order with stable IDs and `tabindex="-1"`:
+- [x] Wrap `apps/resume/src/app/layout.tsx` with fonts, `tokens.css`, `SkipLink`, and `MySitesPopover` (current site: `resume`).
+- [x] Implement the 9 sections in exact order with stable IDs and `tabindex="-1"`:
   1. `top` — handwritten greeting, `h1` name, role + city/region, **Download PDF** primary button (visible above the fold), contact row (Email, LinkedIn, GitHub, WhatsApp username link, Portfolio).
   2. `summary` — verbatim summary paragraph.
   3. `experience` — role entries with org, dates, 2–4 bullets, and text `aiLevel` label when not `none`.
@@ -19,10 +19,10 @@ Build the single-page, designed, navigable web view of the resume using `package
   7. `languages` — language names as tags (fluency/EF SET score are PDF-only).
   8. `volunteering` — role, organization, dates.
   9. `projects` — curated subset (Odin Battleship, Pharmy, Majorly) with one-line summary, `aiLevel` label, link to `nouralhazzouri.com`.
-- [ ] Omit empty sections from both the page and the navigation list.
-- [ ] Wire `SectionRail` and `IndexPill` to the active section list.
-- [ ] Render muted footer showing `"Last updated"` from `meta.lastModified`.
-- [ ] Do **not** include a photo on the resume page.
+- [x] Omit empty sections from both the page and the navigation list.
+- [x] Wire `SectionRail` and `IndexPill` to the active section list.
+- [x] Render muted footer showing `"Last updated"` from `meta.lastModified`.
+- [x] Do **not** include a photo on the resume page.
 
 ## Open items (do not invent)
 - Handwritten note wording above each section heading.
