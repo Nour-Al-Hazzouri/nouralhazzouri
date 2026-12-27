@@ -13,6 +13,9 @@ export type { ChipProps } from "./components/Chip";
 export { ExpandableRow } from "./components/ExpandableRow";
 export type { ExpandableRowProps } from "./components/ExpandableRow";
 
+export { NotFound } from "./components/NotFound";
+export type { NotFoundProps } from "./components/NotFound";
+
 export { Section } from "./components/Section";
 export type { SectionProps } from "./components/Section";
 

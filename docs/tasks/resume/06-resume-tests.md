@@ -8,18 +8,18 @@ Verify `apps/resume` schema/privacy gate with **Jest**, the web view with **Play
 - `docs/resume/resume-app-context.md` (sections 4–7)
 
 ## Sub-tasks
-- [ ] **Jest unit tests:**
+- [x] **Jest unit tests:**
   - Valid `resume.json` passes Zod schema.
   - Schema rejects `basics.phone`, `basics.location.address`, or `basics.location.postalCode` (even empty strings).
   - Schema rejects non-`YYYY-MM` dates, invalid `aiLevel`, or `skills[].level`.
   - Empty sections are excluded from rendered navigation list.
   - Entries with `inPdf: false` are excluded by the PDF data selector.
-- [ ] **Playwright E2E tests (against `apps/resume/out`):**
+- [x] **Playwright E2E tests (against `apps/resume/out`):**
   - First screen shows Nour's name and `"Download PDF"` link pointing to `/resume.pdf` (returns `200`).
   - All populated sections exist with matching IDs, `tabindex="-1"`, and working `SectionRail` / `IndexPill` links.
   - Zero horizontal scroll at `250px` viewport width.
   - Keyboard-only navigation works for SkipLink, `My sites`, and `Index` pill.
-- [ ] **PDF verification:**
+- [x] **PDF verification:**
   - Run `pdftotext apps/resume/out/resume.pdf -` and confirm correct reading order, no private data, and page count ≤ 2 (`pdfinfo`).
 
 ## Acceptance criteria
