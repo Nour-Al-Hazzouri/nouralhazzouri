@@ -1,11 +1,12 @@
 # Brain Index
 
-_Auto-generated. Last updated 2026-12-26T18:57:33.831Z._
+_Auto-generated. Last updated 2026-12-27T07:35:35.411Z._
 
 - [branching-strategy](pages/branching-strategy.md) — category: decision | tags: [git, workflow, policy] | # Git branching and commit strategy
 - [no-changes-md](pages/no-changes-md.md) — category: decision | tags: [workflow, memory] | <current best understanding — replace this with the real content>
 - [portfolio-data-decisions](pages/portfolio-data-decisions.md) — category: decision | tags: [portfolio, data, zod, web] | # Portfolio data schema and content decisions
 - [projects-browser-routing](pages/projects-browser-routing.md) — category: decision | tags: [web, routing, static-export, projects] | # Projects browser client-side URL sync under static export
+- [resume-data-decisions](pages/resume-data-decisions.md) — category: decision | tags: [resume, data, zod, privacy] | # Resume data schema and privacy gate decisions
 - [shared-styling-and-fonts](pages/shared-styling-and-fonts.md) — category: decision | tags: [ui, css, tailwind, fonts] | # Cross-package styling tokens and local fonts
 - [testing-strategy](pages/testing-strategy.md) — category: decision | tags: [testing, jest, playwright, stack] | # Testing stack: Jest and Playwright
 - [ui-package-architecture](pages/ui-package-architecture.md) — category: decision | tags: [ui, architecture, packages] | # Shared UI package folder structure
