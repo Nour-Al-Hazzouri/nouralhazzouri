@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [web, ui, a11y, responsive]
 created: "2026-12-26T17:28:19"
-updated: "2026-12-26T17:28:31"
+updated: "2026-12-28T10:12:57"
 ---
 
 <!-- compiled_truth -->
@@ -30,4 +30,9 @@ updated: "2026-12-26T17:28:31"
   kind: decision
   summary: "Capture landing page decisions: hide notes, SectionRail layout width, 250px overflow fix, stripped profile image, and @nour/ui dependencies."
   source: brain update-truth
+  affects: [web-landing-decisions]
+
+- time: 2026-12-28T10:12:57
+  kind: decision
+  summary: "Pre-V1: replaced #site section with shared SiteFooter, finalized #about copy, removed redundant Portfolio link on resume, and tightened hero/section spacing"
   affects: [web-landing-decisions]
