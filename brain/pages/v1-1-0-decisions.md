@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [release, semver, assets, caching, tooling]
 created: "2026-12-28T10:40:04"
-updated: "2026-12-28T10:40:10"
+updated: "2026-12-28T11:33:06"
 ---
 
 <!-- compiled_truth -->
@@ -36,4 +36,9 @@ Post-V1 build task files live at `docs/post-v1/<number>-v<MAJOR.MINOR.PATCH>.md`
   kind: decision
   summary: Record v1.1.0 release decisions and cross-app favicon rule
   source: brain update-truth
+  affects: [v1-1-0-decisions]
+
+- time: 2026-12-28T11:33:06
+  kind: decision
+  summary: "Pinned CI GitHub Actions to full 40-char commit SHAs and enabled pnpm blockExoticSubdeps + trustPolicy: no-downgrade (excluding eslint-import-resolver-typescript@3.10.1 and undici-types@6.21.0); deferred minimumReleaseAge: 10080 until after 2027-01-01."
   affects: [v1-1-0-decisions]

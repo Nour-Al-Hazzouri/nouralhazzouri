@@ -1,6 +1,6 @@
 # Brain Index
 
-_Auto-generated. Last updated 2026-12-28T08:40:10.442Z._
+_Auto-generated. Last updated 2026-12-28T09:33:06.964Z._
 
 - [branching-strategy](pages/branching-strategy.md) — category: decision | tags: [git, workflow, policy] | # Git branching and commit strategy
 - [no-changes-md](pages/no-changes-md.md) — category: decision | tags: [workflow, memory] | <current best understanding — replace this with the real content>
