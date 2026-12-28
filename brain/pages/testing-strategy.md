@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [testing, jest, playwright, stack]
 created: "2026-12-22T13:23:55"
-updated: "2026-12-27T10:57:47"
+updated: "2026-12-28T10:12:57"
 ---
 
 <!-- compiled_truth -->
@@ -52,4 +52,9 @@ updated: "2026-12-27T10:57:47"
   kind: decision
   summary: "Added resume Jest unit suite (tests/unit/resume.test.ts) and Playwright E2E suite (tests/e2e/resume.spec.ts); all 51 unit + 20 E2E tests pass."
   source: "feat/resume (resume/06-resume-tests)"
+  affects: [testing-strategy]
+
+- time: 2026-12-28T10:12:57
+  kind: decision
+  summary: "Pre-V1: added .github/workflows/ci.yml (lint, unit tests, builds, Playwright e2e on pushes/PRs to dev and PRs to main) and tests/unit/assets.test.ts"
   affects: [testing-strategy]

@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [resume, pdf, react-pdf, ats]
 created: "2026-12-27T10:44:13"
-updated: "2026-12-27T10:44:21"
+updated: "2026-12-28T10:12:57"
 ---
 
 <!-- compiled_truth -->
@@ -30,4 +30,9 @@ updated: "2026-12-27T10:44:21"
   kind: decision
   summary: "Capture PDF layout, clickable link labels, and web-dev tailoring decisions."
   source: brain update-truth
+  affects: [resume-pdf-decisions]
+
+- time: 2026-12-28T10:12:57
+  kind: decision
+  summary: "Pre-V1: switched ResumePdf to read FEATURED_PROJECTS from @nour/ui so web and PDF featured lists cannot drift"
   affects: [resume-pdf-decisions]
