@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [resume, data, zod, privacy]
 created: "2026-12-27T09:35:26"
-updated: "2026-12-27T09:35:35"
+updated: "2026-12-28T10:12:57"
 ---
 
 <!-- compiled_truth -->
@@ -31,4 +31,9 @@ updated: "2026-12-27T09:35:35"
   kind: decision
   summary: "Capture Zod v4 JSON Resume schema, privacy gate, date format, and skills rules."
   source: brain update-truth
+  affects: [resume-data-decisions]
+
+- time: 2026-12-28T10:12:57
+  kind: decision
+  summary: "Pre-V1: made resumeSchema.projects optional and removed stale projects list from resume.json in favor of shared FEATURED_PROJECTS; folded Champion into Ambassador; standardized Coursera (IBM); set inPdf: false on all languages"
   affects: [resume-data-decisions]

@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [ui, css, tailwind, fonts]
 created: "2026-12-26T16:03:20"
-updated: "2026-12-26T16:03:20"
+updated: "2026-12-28T10:12:57"
 ---
 
 <!-- compiled_truth -->
@@ -28,4 +28,9 @@ updated: "2026-12-26T16:03:20"
   kind: decision
   summary: "Record cross-package CSS token export, relative path rules, and woff2 font naming."
   source: brain update-truth
+  affects: [shared-styling-and-fonts]
+
+- time: 2026-12-28T10:12:57
+  kind: decision
+  summary: "Pre-V1: added scattered 720x720 lebanon-map.svg background pattern in tokens.css, flex-column .page-column for sticky footer, and rounded-[var(--radius-link)] wrapping for mobile Tag labels"
   affects: [shared-styling-and-fonts]

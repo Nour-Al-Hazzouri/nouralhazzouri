@@ -3,3 +3,8 @@ packages:
   - "packages/*"
 allowBuilds:
   "@parcel/watcher": false
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - "eslint-import-resolver-typescript@3.10.1"
+  - "undici-types@6.21.0"
+blockExoticSubdeps: true

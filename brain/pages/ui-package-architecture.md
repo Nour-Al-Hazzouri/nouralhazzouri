@@ -5,7 +5,7 @@ category: decision
 status: active
 tags: [ui, architecture, packages]
 created: "2026-12-26T16:03:20"
-updated: "2026-12-26T16:03:20"
+updated: "2026-12-28T10:12:57"
 ---
 
 <!-- compiled_truth -->
@@ -32,4 +32,9 @@ Re-export public symbols from `packages/ui/src/index.ts`.
   kind: decision
   summary: "Record packages/ui/src/ separation into components/, navigation/, hooks/, and lib/."
   source: brain update-truth
+  affects: [ui-package-architecture]
+
+- time: 2026-12-28T10:12:57
+  kind: decision
+  summary: "Pre-V1: added SiteFooter (sticky bottom, active-page underline, downward current-site arrow), featured-projects.ts, and assets/lebanon-map.svg synced to both apps' public/ dirs"
   affects: [ui-package-architecture]

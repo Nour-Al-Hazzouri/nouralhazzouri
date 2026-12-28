@@ -7,7 +7,7 @@ import {
   buttonClasses,
   type SectionItem,
 } from "@nour/ui";
-import profilePic from "../../../../packages/ui/nour_al_hazzouri_pfp.png";
+import profilePic from "../../../../packages/ui/nour_al_hazzouri_pfp.jpg";
 
 const LANDING_SECTIONS: readonly SectionItem[] = [
   { id: "home", label: "Home" },
